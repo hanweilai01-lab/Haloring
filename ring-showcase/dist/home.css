@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+html,body{margin:0;background:#f7f2e9;color:#392619;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a:focus-visible,button:focus-visible{outline:2px solid #80501f;outline-offset:6px}
+.home{position:relative;width:100%;max-width:560px;aspect-ratio:858/1830;min-height:100svh;margin:0 auto;overflow:hidden}
+.home-header{position:absolute;top:3.5%;left:5.8%;right:5.8%}
+.brand-row{height:clamp(52px,12.5vw,70px);display:flex;align-items:center;justify-content:space-between}
+.menu{display:flex;flex-direction:column;gap:8px;padding:4px 0;width:25px}
+.menu span{height:1.5px;width:24px;background:#392619}
+.wordmark{position:relative;width:55%;aspect-ratio:438/80;overflow:hidden;mix-blend-mode:darken}
+.wordmark img{position:absolute;width:108.219%;max-width:none;height:auto;left:-4.566%;top:-1425%}
+.next{font-size:clamp(25px,5.6vw,34px);line-height:1;font-weight:300}
+.meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c9bdac;margin-top:10px;padding-top:7px;font-size:clamp(10px,2.65vw,15px);letter-spacing:1.2px;color:#6b5544;white-space:nowrap}
+.hero-ring{position:absolute;top:39.35%;left:32.63%;width:34.965%;aspect-ratio:300/310;overflow:hidden;mix-blend-mode:darken}
+.hero-ring img{position:absolute;display:block;width:286%;max-width:none;height:auto;left:-93.333%;top:-232.258%}
+h1{position:absolute;top:62.7%;left:0;width:100%;margin:0;text-align:center;font-size:clamp(38px,11.2vw,63px);font-weight:700;line-height:1.32;letter-spacing:0}
+.learn-more{position:absolute;top:83.9%;left:31%;width:38%;height:4.3%;min-height:38px;display:flex;align-items:center;justify-content:center;border:1.5px solid #9d9184;border-radius:100px;font-size:clamp(15px,3.4vw,20px);font-weight:600}
+.learn-more:hover{background:#ede3d6}
+.bottom-line{position:absolute;bottom:4%;left:32%;width:36%;height:6px;border-radius:8px;background:#392619}
+dialog{width:calc(100% - 40px);max-width:440px;background:#f7f2e9;border:1px solid #d6cbbd;border-radius:18px;padding:28px;color:#392619}
+dialog::backdrop{background:#39261966}
+.close{float:right;font-size:28px}
+dialog h2{font-family:Georgia,serif;font-weight:400;color:#77451f}
+nav a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid #d6cbbd}

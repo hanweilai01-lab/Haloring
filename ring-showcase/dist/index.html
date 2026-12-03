@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f0f0">
+  <title>戒指 · 产品展示</title>
+  <link rel="stylesheet" href="style.css?v=footer-extension-1">
+</head>
+<body>
+  <main id="page-top">
+    <header>
+      <div class="mobile-brandbar">
+        <button class="menu-toggle" id="mobile-menu" aria-label="打开页面导航"><span></span><span></span></button>
+        <a class="mobile-brand" href="home.html" aria-label="返回 HALORING 首页" style="text-decoration:none">HALORING</a>
+        <button class="mobile-next" id="mobile-next" aria-label="前往下一步">↗</button>
+      </div>
+      <div class="mobile-meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
+      <div class="steps">
+        <button id="style-step" aria-current="step">款式</button><span>·</span>
+        <button id="material-step">材质</button><span>·</span>
+        <span class="future-step">细节</span><span>·</span>
+        <span class="future-step">确认</span>
+      </div>
+      <span class="brand">Collection</span>
+      <span class="page">02 / 05</span>
+    </header>
+    <section class="mobile-intro" aria-label="产品介绍">
+      <p class="intro-eyebrow">HALORING&nbsp; / &nbsp;THE RING</p>
+      <h2>AI女性戒指</h2>
+      <p class="intro-description">记录睡眠、心率、活动与温度变化<br>在 App 中回看每一天</p>
+    </section>
+    <section id="stage" aria-label="戒指旋转展台">
+      <div id="products"></div>
+      <p id="hint">轻扫或点选，探索戒指</p>
+    </section>
+    <details class="tuning">
+      <summary>材质、光影与动画调节</summary>
+      <div class="surface-controls">
+        <div class="surface-heading">戒指材质 <span id="surface-ring-name">戒指三</span></div>
+        <div class="surface-ring-select" role="group" aria-label="选择要编辑的戒指">
+          <button type="button" data-surface-ring="0" aria-pressed="false">戒指一</button>
+          <button type="button" data-surface-ring="1" aria-pressed="false">戒指二</button>
+          <button type="button" data-surface-ring="2" aria-pressed="false">戒指三</button>
+          <button type="button" data-surface-ring="3" aria-pressed="false">智能戒指</button>
+        </div>
+        <div class="surface-colors">
+          <label>外圈颜色 <input id="outer-color" type="color" value="#e9c98a"></label>
+          <label>内圈颜色 <input id="inner-color" type="color" value="#d9dce0"></label>
+          <button id="reset-colors" type="button">恢复预设色</button>
+        </div>
+        <label class="inner-rotation">内圈旋转 <input id="inner-rotation" type="range" min="-180" max="180" value="0"><output for="inner-rotation">0°</output></label>
+        <div class="surface-subheading">外圈纹理</div>
+        <div class="surface-finishes" role="group" aria-label="外圈纹理类型">
+          <button type="button" data-finish="smooth">光面</button>
+          <button type="button" data-finish="brushed">拉丝</button>
+          <button type="button" data-finish="satin">细磨砂</button>
+          <button type="button" data-finish="custom">自定义</button>
+        </div>
+        <div class="surface-sliders">
+          <label><span id="texture-strength-label">纹理强度</span><input id="texture-strength" type="range" min="0" max="100" value="42"><output for="texture-strength">42%</output></label>
+          <label>纹理密度 <input id="texture-scale" type="range" min="1" max="8" value="3"><output for="texture-scale">3×</output></label>
+        </div>
+        <button class="surface-upload" id="texture-upload-button" type="button">上传外圈纹理图片</button>
+        <button class="surface-apply-all" id="texture-apply-all" type="button" hidden>把这张贴图应用到全部戒指</button>
+        <input id="texture-upload" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+        <label class="surface-type">贴图类型
+          <select id="texture-type">
+            <option value="auto">自动识别</option>
+            <option value="normal">法线贴图</option>
+            <option value="height">灰度凹凸图</option>
+          </select>
+        </label>
+        <p class="surface-note" id="texture-status" role="status">尚未上传贴图</p>
+        <p class="surface-note" id="texture-storage-status" role="status">贴图会保存在此浏览器，刷新后自动恢复。</p>
+        <p class="surface-note">可分别给每枚戒指上传贴图，也可将当前贴图应用到全部戒指。</p>
+      </div>
+      <div class="tuning-grid">
+        <label>环境反射 <input id="reflection" type="range" min="0" max="100" value="82"><output for="reflection">82%</output></label>
+        <label>金属度 <input id="metalness" type="range" min="60" max="100" value="96"><output for="metalness">96%</output></label>
+        <label>金属粗糙度 <input id="roughness" type="range" min="5" max="80" value="18"><output for="roughness">18%</output></label>
+        <label>主光强度 <input id="light" type="range" min="10" max="100" value="68"><output for="light">68%</output></label>
+        <label>阴影强度 <input id="shadow" type="range" min="0" max="100" value="65"><output for="shadow">65%</output></label>
+        <label>戒指间距 <input id="spacing" type="range" min="12" max="40" value="28"><output for="spacing">28%</output></label>
+        <label>聚焦放大 <input id="focus" type="range" min="100" max="170" value="132"><output for="focus">132%</output></label>
+        <label>附加转速 <input id="speed" type="range" min="0" max="100" value="0"><output for="speed">关闭</output></label>
+      </div>
+    </details>
+    <section class="controls" id="style-selection">
+      <p class="style-caption">Select your style</p>
+      <h1 id="title">选择你的戒指</h1>
+      <div class="control-row">
+        <button id="back" aria-label="返回款式选择" hidden>‹</button>
+        <div id="options" aria-label="戒指款式"></div>
+        <button id="next">下一步</button>
+      </div>
+      <p id="selection" aria-live="polite">当前选择：戒指三 · 黄金</p>
+    </section>
+  </main>
+  <div class="product-story">
+    <div class="story-divider" aria-hidden="true"></div>
+    <section class="craft-section" aria-labelledby="craft-title">
+      <div class="story-copy">
+        <p class="story-eyebrow">CRAFT</p>
+        <h2 id="craft-title">由表及里，<br>每一面都值得细看。</h2>
+        <p class="story-description">曜金、雾银与暮玫采用钛合金外壳，<br>月瓷采用白色陶瓷外壳。<br>四款均为原色银色钛合金内壳。</p>
+      </div>
+      <div class="craft-macro" role="img" aria-label="金属外壳拉丝纹理特写">
+        <img src="assets/craft-reference.png" alt="" loading="lazy" width="579" height="1842">
+      </div>
+    </section>
+    <section class="sensing-section story-copy" aria-labelledby="sensing-title">
+      <p class="story-eyebrow">SENSING TECHNOLOGY</p>
+      <h2 id="sensing-title">小小一枚。<br>多维感知。</h2>
+      <p class="story-description">用不同维度的身体记录，回看活动、休息与睡眠。</p>
+      <div class="sensor-grid">
+        <div><h3>双 PD</h3><p>光学感知</p><span>GH3026</span></div>
+        <div><h3>六轴</h3><p>运动感知</p><span>惯性测量单元</span></div>
+        <div><h3>三颗</h3><p>温度传感器</p><span>皮肤温度</span></div>
+        <div><h3>96 MHz</h3><p>最高主频</p><span>Apollo330 blue</span></div>
+      </div>
+    </section>
+    <div class="sensor-macro" role="img" aria-label="戒指内圈传感器特写">
+      <img src="assets/sensing-reference.png" alt="" loading="lazy" width="474" height="1122">
+    </div>
+    <section class="battery-section story-copy" aria-labelledby="battery-title">
+      <p class="story-eyebrow">BATTERY LIFE</p>
+      <h2 id="battery-title">少一点充电，<br>多一些相伴。</h2>
+      <p class="story-description">标称续航 7 天以上，0–100% 充电约 2 小时。实际表现随款式、尺码、设置与使用方式变化。</p>
+    </section>
+    <div class="spec-ring" role="img" aria-label="银色戒指与内圈器件展示">
+      <img src="assets/specifications-reference.png" alt="" loading="lazy" width="474" height="1836">
+    </div>
+    <section class="specifications-section story-copy" aria-labelledby="specifications-title">
+      <p class="story-eyebrow">SPECIFICATIONS</p>
+      <h2 id="specifications-title">关于这枚戒指。</h2>
+      <p class="story-description">硬件、续航、防水与日常保养。</p>
+      <dl class="spec-list">
+        <div><dt>型号与连接</dt><dd>HALORING · IF-R04。通过蓝牙连接 Halo Ring App，使用配套充电盒充电。</dd></div>
+        <div><dt>内外圈材质与尺码</dt><dd>曜金、雾银、暮玫为钛合金外壳，月瓷为白色陶瓷外壳。四款均为原色银色钛合金内壳，提供 4–10 号。</dd></div>
+        <div><dt>感知硬件</dt><dd>GH3026 双 PD 光学感知，支持绿光、红光与红外。配有六轴惯性测量单元与三颗温度传感器。</dd></div>
+        <div><dt>主控与内存</dt><dd>Apollo330 blue · ARM Cortex-M4，最高 96 MHz，384 KB SRAM，1 MB Flash。</dd></div>
+        <div><dt>标称续航与充电</dt><dd>7 天以上，0–100% 充电约 2 小时。实际表现随款式、尺码、设置与使用方式变化。</dd></div>
+        <div><dt>IP68 与保养</dt><dd>洗手时可佩戴。淋浴、沐浴及游泳前请取下戒指。充电盒不防水，请保持干燥。</dd></div>
+      </dl>
+    </section>
+    <div class="story-copy"><button class="story-link" type="button" onclick="document.getElementById('care-faq').showModal()">查看常见问题<span aria-hidden="true">↗</span></button></div>
+    <section class="fit-section story-copy" aria-labelledby="fit-title">
+      <p class="story-eyebrow">FIND YOUR FIT</p>
+      <h2 id="fit-title">合适的尺码，<br>舒服的开始。</h2>
+      <p class="story-description">首发提供 4–10 号。建议先试戴，再确认适合自己的尺码。</p>
+      <dl class="spec-list">
+        <div><dt>01&nbsp; 从试戴开始</dt><dd>不同品牌的号数不通用，建议使用 HALORING 试戴样环比较相邻尺码。</dd></div>
+        <div><dt>02&nbsp; 感受松紧</dt><dd>在一天中不同时段试戴，确认弯曲手指、取下戒指时都舒适。如有持续不适，请停止佩戴。</dd></div>
+        <div><dt>03&nbsp; 连接 App</dt><dd>按 App 引导完成配对，开启所需权限，即可开始日常记录。正式尺码表与试戴工具获取方式将随购买信息公布。</dd></div>
+      </dl>
+      <a class="story-link" href="#purchase-care">了解官方服务<span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="purchase-section story-copy" id="purchase-care" aria-labelledby="purchase-title">
+      <p class="story-eyebrow">PURCHASE &amp; CARE</p>
+      <h2 id="purchase-title">选一枚，<br>与你同频。</h2>
+      <p class="story-description">从喜欢的外观，到舒服的佩戴感。</p>
+      <dl class="spec-list">
+        <div><dt>购买与交付</dt><dd>官网提供款式浏览与选择。线上购买由 App 内 Halo Select 承接，开放时间、可售款式与交付安排以官方公布为准。</dd></div>
+        <div><dt>订阅与保修</dt><dd>当前方案中核心 App 与 Halo AI 无需周期订阅。戒指与充电盒均适用一年有限保修，请保留购买凭证。</dd></div>
+      </dl>
+      <div class="purchase-actions">
+        <button class="story-link" type="button" onclick="document.getElementById('purchase-info').showModal()">查看购买与官方信息<span aria-hidden="true">↗</span></button>
+        <a class="story-link" href="#style-selection">返回选择款式<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <svg class="footer-symbol" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 2C8 2 1 15 1 26S8 50 22 50C36 50 43 37 43 26S36 2 22 2Zm0 2c8 0 10 13 10 17 0 3 5 4 8 5-3 1-8 2-8 5 0 4-2 17-10 17S12 35 12 31c0-3-5-4-8-5 3-1 8-2 8-5C12 17 14 4 22 4Z" fill="currentColor"/></svg>
+      <p class="footer-tagline">IN TUNE WITH YOU / 与你同频</p>
+      <a class="back-top" href="#page-top">回到顶部<span aria-hidden="true">↗</span></a>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <div><h3>探索 HALORING</h3><a href="#page-top">AI 女性戒指 <span>›</span></a><button type="button" data-preview-page="Halo AI">Halo AI <span>›</span></button><button type="button" data-preview-page="App 体验">App 体验 <span>›</span></button></div>
+        <div><h3>与我们同行</h3><button type="button" data-preview-page="品牌理念">品牌理念 <span>›</span></button><button type="button" onclick="document.getElementById('care-faq').showModal()">常见问题与支持 <span>›</span></button><button type="button" onclick="document.getElementById('purchase-info').showModal()">购买与官方信息 <span>›</span></button></div>
+      </nav>
+      <div class="footer-legal"><span>© 2026 HALORING</span><button type="button" onclick="document.getElementById('preview-info').showModal()">预览数据说明</button></div>
+      <div class="footer-wordmark" role="img" aria-label="HALORING"><img src="assets/footer-reference.png" alt="" loading="lazy"></div>
+    </footer>
+  </div>
+  <dialog class="info-dialog" id="purchase-info" aria-labelledby="purchase-info-title"><form method="dialog"><button class="faq-close" aria-label="关闭">×</button></form><h2 id="purchase-info-title">购买与官方信息</h2><p>线上购买由 App 内 Halo Select 承接，开放时间、可售款式与交付安排以官方公布为准。</p><p>当前方案中核心 App 与 Halo AI 无需周期订阅。戒指与充电盒均适用一年有限保修，请保留购买凭证。</p></dialog>
+  <dialog class="info-dialog" id="preview-info" aria-labelledby="preview-info-title"><form method="dialog"><button class="faq-close" aria-label="关闭">×</button></form><h2 id="preview-info-title">预览数据说明</h2><p>本页为产品页面预览，参数和服务说明依据当前提供的文案展示，正式信息以官方发布为准。</p></dialog>
+  <dialog class="info-dialog" id="page-preview" aria-labelledby="page-preview-title"><form method="dialog"><button class="faq-close" aria-label="关闭">×</button></form><h2 id="page-preview-title"></h2><p>该栏目页面暂未接入。</p></dialog>
+  <script>document.querySelectorAll('[data-preview-page]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('page-preview-title').textContent=button.dataset.previewPage;document.getElementById('page-preview').showModal()}));</script>
+  <dialog id="care-faq" aria-labelledby="faq-title">
+    <form method="dialog"><button class="faq-close" aria-label="关闭常见问题">×</button></form>
+    <h2 id="faq-title">常见问题</h2>
+    <details><summary>如何选择尺码？</summary><p>建议使用 HALORING 试戴样环比较相邻尺码，在一天中不同时段试戴。</p></details>
+    <details><summary>佩戴和充电时如何保养？</summary><p>洗手时可佩戴。淋浴、沐浴及游泳前请取下戒指。充电盒不防水，请保持干燥。</p></details>
+    <details><summary>在哪里购买？</summary><p>线上购买由 App 内 Halo Select 承接，开放时间、可售款式与交付安排以官方公布为准。</p></details>
+  </dialog>
+  <dialog id="summary">
+    <button id="close" aria-label="关闭">×</button>
+    <h2>已选定你的戒指</h2>
+    <p id="summary-text"></p>
+    <button id="continue">返回展示</button>
+  </dialog>
+  <script type="module" src="three-app.js?v=saved-textures-1" onerror="document.getElementById('hint').textContent='3D 模块加载失败'"></script>
+</body>
+</html>
+

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>HALORING · 与你同频</title>
+  <link rel="stylesheet" href="home.css?v=1">
+</head>
+<body>
+  <main class="home">
+    <header class="home-header">
+      <div class="brand-row">
+        <button class="menu" aria-label="打开导航" onclick="document.getElementById('navigation').showModal()"><span></span><span></span></button>
+        <a class="wordmark" href="home.html" aria-label="HALORING 首页"><img src="assets/footer-reference.png" alt=""></a>
+        <a class="next" href="index.html" aria-label="探索戒指产品">↗</a>
+      </div>
+      <div class="meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
+    </header>
+    <div class="hero-ring" role="img" aria-label="深色智能戒指正面展示"><img src="assets/home-reference.png" alt=""></div>
+    <h1>与你同频<br>自在做自己</h1>
+    <a class="learn-more" href="index.html">了解更多</a>
+    <div class="bottom-line" aria-hidden="true"></div>
+  </main>
+  <dialog id="navigation" aria-labelledby="navigation-title">
+    <form method="dialog"><button class="close" aria-label="关闭导航">×</button></form>
+    <h2 id="navigation-title">HALORING</h2>
+    <nav><a href="home.html" aria-current="page">首页 <span>↗</span></a><a href="index.html">AI 女性戒指 <span>↗</span></a></nav>
+  </dialog>
+</body>
+</html>
