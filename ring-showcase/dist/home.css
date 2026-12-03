@@ -23,3 +23,64 @@ dialog::backdrop{background:#39261966}
 .close{float:right;font-size:28px}
 dialog h2{font-family:Georgia,serif;font-weight:400;color:#77451f}
 nav a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid #d6cbbd}
+.home-scroll{height:650svh;min-height:0;aspect-ratio:auto;overflow:visible}
+.home-stage{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#f7f2e9}
+.home-header{z-index:10;pointer-events:none}
+.home-header a,.home-header button{pointer-events:auto}
+.story-scene{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4%) scale(1.02);background:#fff;will-change:opacity,transform}
+.story-scene.is-visible{visibility:visible}
+.story-scene.is-active{pointer-events:auto}
+.scene-one{background:#f7f2e9;opacity:1;visibility:visible;transform:none}
+.scene-two,.scene-three{background:linear-gradient(180deg,#fff 0%,#fff 54%,#d3d0cc 100%);color:#171411}
+.scene-four{background:linear-gradient(180deg,#fff 0%,#eee8e3 42%,#362019 100%);color:#fff}
+.story-scene .hero-ring,.story-art{position:absolute;overflow:hidden}
+.story-art img{position:absolute;display:block;max-width:none;height:auto}
+.angled-ring{top:27%;left:12%;width:76%;aspect-ratio:490/430;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 63% 62% at center,#000 52%,transparent 100%)}
+.angled-ring img{width:549.184%;left:-151.02%;top:-55.71%}
+.touch-ring{top:32%;left:-2%;width:104%;aspect-ratio:520/470;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 75% 65% at center,#000 48%,transparent 100%)}
+.touch-ring img{width:517.5%;left:-268.08%;top:-63.46%}
+.worn-ring{top:8%;left:-7%;width:114%;height:82%;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 65%,transparent 100%)}
+.worn-ring img{width:462.8%;left:-362.6%;top:-9%;height:auto}
+.story-scene h2{position:absolute;top:62.7%;left:0;width:100%;margin:0;padding:0 4%;text-align:center;font-size:clamp(32px,9vw,52px);font-weight:400;line-height:1.32;letter-spacing:0}
+.scene-four h2{text-align:left;top:61%;padding-left:7%;font-size:clamp(29px,8.4vw,48px)}
+.story-scene .learn-more{z-index:2;white-space:nowrap;font-size:clamp(13px,3.2vw,19px)}
+.scene-two .learn-more,.scene-three .learn-more,.scene-four .learn-more{color:#fff;border-color:#fff}
+.scene-two .learn-more:hover,.scene-three .learn-more:hover,.scene-four .learn-more:hover{background:#ffffff26}
+.touch-ring{aspect-ratio:520/400}
+.scene-four::before,.scene-four::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.scene-four::before{top:0;height:22%;background:linear-gradient(#fff 65%,transparent)}
+.scene-four::after{bottom:0;height:38%;background:linear-gradient(transparent,#362019 30%,#362019)}
+.scene-four h2,.scene-four .learn-more{z-index:2}
+.home-stage[data-active="3"] .bottom-line{background:#fff}
+.bottom-line{z-index:11;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.story-scene{transform:none!important;will-change:auto}}
+.sequence-poster,.sequence-frame{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.sequence-frame{z-index:1}
+.frame-shade,.frame-dark-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+.frame-shade{background:linear-gradient(180deg,transparent 44%,#f7f2e900 54%,#f7f2e9c4 78%,#f7f2e9 100%)}
+.frame-dark-shade{display:none}
+.story-scene,.scene-one,.scene-two,.scene-three,.scene-four{z-index:2;background:transparent}
+.scene-four::before,.scene-four::after{display:none}
+.story-scene h1,.story-scene h2{z-index:2}
+.scene-two .learn-more,.scene-three .learn-more{color:#392619;border-color:#9d9184}
+.scene-two .learn-more:hover,.scene-three .learn-more:hover{background:#ede3d6}
+.scene-four .learn-more{color:#392619;border-color:#9d9184}
+.home-stage[data-active="3"] .bottom-line{background:#392619}
+.story-scene h1,.story-scene h2{top:64.5%;left:0;width:100%;padding:0 3%;text-align:center;color:#392619;font-size:clamp(40px,11.5vw,65px);font-weight:700;line-height:1.22;letter-spacing:0}
+.scene-four h2{top:64.5%;padding:0 2%;text-align:center;font-size:clamp(38px,10.6vw,60px)}
+.story-scene .learn-more{top:86.1%;left:31%;width:38%;height:4.3%;min-height:38px;font-size:clamp(13px,3.2vw,18px);font-weight:500;border-width:1px}
+.bottom-line{bottom:1.8%}
+.brand-intro{position:relative;width:100%;max-width:560px;aspect-ratio:585/1283;margin:0 auto;overflow:hidden;background:#faf6ee;color:#392619;container-type:inline-size;text-align:center}
+.brand-intro-emblem{position:absolute;top:36.4%;left:35%;width:30%;aspect-ratio:176/194;overflow:hidden}
+.brand-intro-emblem img{position:absolute;display:block;width:332.4%;max-width:none;height:auto;left:-116.5%;top:-240.7%}
+.brand-intro-quote{position:absolute;top:70.8%;left:0;width:100%;margin:0;white-space:nowrap;font-size:4.7cqw;font-weight:600;letter-spacing:0.02em}
+.brand-intro-english{position:absolute;top:74.7%;left:0;width:100%;margin:0;font-size:2.35cqw;line-height:1.2;letter-spacing:0.25em}
+.brand-intro-byline{position:absolute;top:79.3%;left:0;width:100%;margin:0;font-size:2.85cqw;letter-spacing:0.04em}
+.brand-intro-belief{position:absolute;top:92.7%;left:0;width:100%;margin:0;font-size:2.65cqw;line-height:1.28;letter-spacing:0.01em}
+.brand-video{position:relative;width:100%;max-width:560px;aspect-ratio:1080/2336;margin:0 auto;overflow:hidden;background:#f7f2e9}
+.brand-video-media{display:block;width:100%;height:100%;object-fit:cover}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.home-sensing{position:relative;width:100%;max-width:560px;aspect-ratio:591/1307;margin:0 auto;overflow:hidden;background:#1f4540}
+.home-sensing-art{position:absolute;display:block;width:100%;max-width:none;height:auto;left:0;top:-17.06%}
+.home-sensing-link{position:absolute;left:31%;top:85.8%;width:38%;height:4.3%;min-height:42px;border-radius:100px}
+.home-sensing-link:focus-visible{outline:2px solid #fff;outline-offset:5px}

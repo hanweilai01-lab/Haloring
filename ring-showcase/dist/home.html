@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f2e9">
   <title>HALORING · 与你同频</title>
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="home.css?v=brand-video-1">
 </head>
 <body>
-  <main class="home">
+  <main class="home home-scroll" id="page-top">
+    <div class="home-stage">
+    <img class="sequence-poster" src="assets/home-sequence/1_00000.jpg" alt="银色戒指从正面展示到佩戴在手上的连续画面" fetchpriority="high">
+    <canvas class="sequence-frame" aria-hidden="true"></canvas>
+    <div class="frame-shade" aria-hidden="true"></div>
+    <div class="frame-dark-shade" aria-hidden="true"></div>
     <header class="home-header">
       <div class="brand-row">
         <button class="menu" aria-label="打开导航" onclick="document.getElementById('navigation').showModal()"><span></span><span></span></button>
@@ -17,15 +22,46 @@
       </div>
       <div class="meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
     </header>
-    <div class="hero-ring" role="img" aria-label="深色智能戒指正面展示"><img src="assets/home-reference.png" alt=""></div>
-    <h1>与你同频<br>自在做自己</h1>
-    <a class="learn-more" href="index.html">了解更多</a>
+    <div class="story-scene scene-one" data-scene="0">
+      <h1>与你同频<br>自在做自己</h1>
+      <a class="learn-more" href="index.html">了解更多</a>
+    </div>
+    <div class="story-scene scene-two" data-scene="1" aria-hidden="true">
+      <h2>贴近身体<br>听见细微变化</h2>
+      <a class="learn-more" href="index.html#sensing-title" tabindex="-1">探索日常记录</a>
+    </div>
+    <div class="story-scene scene-three" data-scene="2" aria-hidden="true">
+      <h2>理解<br>在每一天里生长</h2>
+      <a class="learn-more" href="index.html#sensing-title" tabindex="-1">了解 Halo AI</a>
+    </div>
+    <div class="story-scene scene-four" data-scene="3" aria-hidden="true">
+      <h2>让科技贴近日常<br>把选择留给自己</h2>
+      <a class="learn-more" href="index.html#style-selection" tabindex="-1">探索四款戒指</a>
+    </div>
     <div class="bottom-line" aria-hidden="true"></div>
+    </div>
   </main>
+  <section class="brand-intro" aria-labelledby="brand-intro-quote">
+    <div class="brand-intro-emblem" aria-hidden="true"><img src="assets/brand-intro-reference.png" alt=""></div>
+    <blockquote class="brand-intro-quote" id="brand-intro-quote">“以科学理解女性，以科技关照生命”</blockquote>
+    <p class="brand-intro-english">Understand women through science<br>care for life through technology</p>
+    <p class="brand-intro-byline">—丁博士</p>
+    <p class="brand-intro-belief">HALORING 相信<br>真正的健康始于自知，成长源于自主<br>我们希望陪伴女性从容面对生命的每一次变化<br>成为全球女性值得信赖的长期健康伙伴</p>
+  </section>
+  <section class="brand-video" aria-label="HALORING 品牌影片">
+    <video class="brand-video-media" src="assets/brand-video.mp4" autoplay muted loop playsinline preload="metadata" aria-label="HALORING 品牌影片"></video>
+  </section>
+  <section class="home-sensing" aria-labelledby="home-sensing-title">
+    <img class="home-sensing-art" src="assets/home-sensing-reference.png" alt="佩戴金色 HALORING 戒指的手部特写" loading="lazy">
+    <h2 class="visually-hidden" id="home-sensing-title">贴近身体，听见细微变化</h2>
+    <p class="visually-hidden">自适应 AI 融入日常。</p>
+    <a class="home-sensing-link" href="index.html#sensing-title" aria-label="了解更多：戒指感知技术"></a>
+  </section>
   <dialog id="navigation" aria-labelledby="navigation-title">
     <form method="dialog"><button class="close" aria-label="关闭导航">×</button></form>
     <h2 id="navigation-title">HALORING</h2>
     <nav><a href="home.html" aria-current="page">首页 <span>↗</span></a><a href="index.html">AI 女性戒指 <span>↗</span></a></nav>
   </dialog>
+  <script src="home-scroll.js?v=brand-video-1" defer></script>
 </body>
 </html>
