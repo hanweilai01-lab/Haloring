@@ -153,13 +153,41 @@ window.addEventListener('scroll', queueStoryUpdate, { passive: true });
 window.addEventListener('resize', () => { resizeCanvas(); queueStoryUpdate(); });
 const sectionVideos = document.querySelectorAll('.brand-video-media, .home-sensing-video');
 if (sectionVideos.length && 'IntersectionObserver' in window) {
+  const videoLoadObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const video = entry.target;
+      const source = video.dataset.src;
+      if (source && !video.src) {
+        video.src = source;
+        video.load();
+      }
+      videoLoadObserver.unobserve(video);
+    }
+  }, { rootMargin: '700px 0px', threshold: 0 });
+
   const videoObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) entry.target.play().catch(() => {});
-      else entry.target.pause();
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        const source = video.dataset.src;
+        if (source && !video.src) {
+          video.src = source;
+          video.load();
+        }
+        video.play().catch(() => {});
+      } else video.pause();
     }
   }, { threshold: 0.1 });
-  sectionVideos.forEach(video => videoObserver.observe(video));
+  sectionVideos.forEach(video => {
+    videoLoadObserver.observe(video);
+    videoObserver.observe(video);
+  });
+} else {
+  sectionVideos.forEach(video => {
+    video.src = video.dataset.src;
+    video.load();
+  });
 }
 const carousel = document.querySelector('.home-daily-image');
 if (carousel) {
@@ -178,8 +206,25 @@ if (carousel) {
     else image.addEventListener('load', positionImage, { once: true });
 
     let dragStart;
+    let touchStart;
+    slide.addEventListener('touchstart', event => {
+      const touch = event.touches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+    slide.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStart.x;
+      const deltaY = touch.clientY - touchStart.y;
+      const maxScroll = Math.max(0, slide.scrollWidth - slide.clientWidth);
+      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
+        if (deltaX < 0 && slide.scrollLeft >= maxScroll - 3) showSlide(index + 1);
+        else if (deltaX > 0 && slide.scrollLeft <= 3) showSlide(index - 1);
+      }
+      touchStart = undefined;
+    }, { passive: true });
     slide.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
       dragStart = { x: event.clientX, left: slide.scrollLeft, overflow: 0 };
       slide.setPointerCapture(event.pointerId);
       slide.classList.add('is-dragging');

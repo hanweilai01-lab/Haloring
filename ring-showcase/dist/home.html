@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f2e9">
   <title>HALORING · 与你同频</title>
-  <link rel="stylesheet" href="home.css?v=daily-pan-3">
+  <link rel="stylesheet" href="typography.css?v=site-fonts-1">
+  <link rel="stylesheet" href="home.css?v=purchase-clean-1">
+  <link rel="stylesheet" href="scroll-reveal.css?v=scroll-reveal-3">
+  <script src="scroll-reveal.js?v=scroll-reveal-4" defer></script>
 </head>
 <body>
   <main class="home home-scroll" id="page-top">
@@ -17,7 +20,7 @@
     <header class="home-header">
       <div class="brand-row">
         <button class="menu" aria-label="打开导航" onclick="document.getElementById('navigation').showModal()"><span></span><span></span></button>
-        <a class="wordmark" href="home.html" aria-label="HALORING 首页"><img src="assets/footer-reference.png" alt=""></a>
+        <a class="wordmark" href="home.html" aria-label="HALORING 首页"><img src="assets/haloring-wordmark.png" alt=""></a>
         <a class="next" href="product.html" aria-label="探索戒指产品">↗</a>
       </div>
       <div class="meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
@@ -32,18 +35,17 @@
     </div>
     <div class="story-scene scene-three" data-scene="2" aria-hidden="true">
       <h2>理解<br>在每一天里生长</h2>
-      <a class="learn-more" href="product.html#sensing-title" tabindex="-1">了解 Halo AI</a>
+      <a class="learn-more" href="ai.html" tabindex="-1">了解 Halo AI</a>
     </div>
     <div class="story-scene scene-four" data-scene="3" aria-hidden="true">
       <h2>让科技贴近日常<br>把选择留给自己</h2>
       <a class="learn-more" href="product.html#style-selection" tabindex="-1">探索四款戒指</a>
     </div>
-    <div class="bottom-line" aria-hidden="true"></div>
     </div>
   </main>
   <section class="brand-intro" aria-labelledby="brand-intro-quote">
     <div class="brand-intro-copy">
-      <video class="brand-video-media" src="assets/brand-video.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <video class="brand-video-media" data-src="assets/brand-video.mp4" poster="assets/brand-video-poster.webp" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="brand-intro-emblem" aria-hidden="true"><img src="assets/brand-emblem-gold.png" alt=""></div>
       <blockquote class="brand-intro-quote" id="brand-intro-quote">“以科学理解女性，以科技关照生命”</blockquote>
       <p class="brand-intro-english">Understand women through science<br>care for life through technology</p>
@@ -52,7 +54,7 @@
     </div>
   </section>
   <section class="home-sensing" aria-labelledby="home-sensing-title">
-    <video class="home-sensing-video" src="assets/home-sensing-video.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video class="home-sensing-video" data-src="assets/home-sensing-video.mp4" poster="assets/home-sensing-video-poster.webp" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
     <p class="home-sensing-kicker">自适应 AI 融入日常</p>
     <h2 id="home-sensing-title">贴近身体<br>听见细微变化</h2>
     <a class="home-sensing-link" href="product.html#sensing-title">了解更多</a>
@@ -81,28 +83,43 @@
     </div>
   </section>
   <section class="home-purchase" aria-labelledby="home-purchase-title">
-    <img src="assets/home-purchase-reference.png" alt="HALORING 戒指与充电盒的产品展示" loading="lazy">
-    <h2 class="visually-hidden" id="home-purchase-title">了解购买与服务</h2>
-    <a class="home-purchase-link" href="product.html#purchase-care" aria-label="了解更多购买与服务信息"></a>
+    <div class="home-purchase-image" aria-hidden="true"><img src="assets/home-purchase-clean.png?v=2" alt="" loading="lazy"></div>
+    <div class="home-purchase-copy">
+      <h2 id="home-purchase-title">了解<br>购买与服务</h2>
+      <a class="home-purchase-link" href="product.html#purchase-care">了解更多</a>
+    </div>
   </section>
   <footer class="home-footer" aria-label="网站页脚">
-    <img src="assets/home-footer-reference.png" alt="" loading="lazy">
-    <a class="home-footer-top" href="#page-top" aria-label="回到顶部"></a>
-    <nav aria-label="页脚导航">
-      <a class="home-footer-link footer-link-ring" href="product.html" aria-label="AI 女性戒指"></a>
-      <a class="home-footer-link footer-link-ai" href="product.html#sensing-title" aria-label="Halo AI"></a>
-      <a class="home-footer-link footer-link-app" href="product.html#sensing-title" aria-label="App 体验"></a>
-      <a class="home-footer-link footer-link-brand" href="#brand-intro-quote" aria-label="品牌理念"></a>
-      <a class="home-footer-link footer-link-faq" href="product.html#purchase-care" aria-label="常见问题与支持"></a>
-      <a class="home-footer-link footer-link-purchase" href="product.html#purchase-care" aria-label="购买与官方信息"></a>
+    <div class="home-footer-brand">
+      <img class="home-footer-emblem" src="assets/haloring-emblem.png" alt="HALORING 标志" loading="lazy">
+      <p>IN TUNE WITH YOU / 与你同频</p>
+    </div>
+    <a class="home-footer-top" href="#page-top">回到顶部 <span aria-hidden="true">↗</span></a>
+    <nav class="home-footer-nav" aria-label="页脚导航">
+      <div class="home-footer-column">
+        <h2>探索 HALORING</h2>
+        <a href="product.html">AI 女性戒指 <span aria-hidden="true">›</span></a>
+        <a href="ai.html">Halo AI <span aria-hidden="true">›</span></a>
+        <a href="product.html#sensing-title">App 体验 <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="home-footer-column">
+        <h2>与我们同行</h2>
+        <a href="brand.html">品牌理念 <span aria-hidden="true">›</span></a>
+        <a href="support.html">常见问题与支持 <span aria-hidden="true">›</span></a>
+        <a href="product.html#purchase-care">购买与官方信息 <span aria-hidden="true">›</span></a>
+      </div>
     </nav>
-    <a class="home-footer-legal" href="product.html#purchase-care" aria-label="预览数据说明"></a>
+    <div class="home-footer-legal">
+      <span>© 2026 HALORING</span>
+      <a href="product.html#purchase-care">预览数据说明</a>
+    </div>
+    <img class="home-footer-wordmark" src="assets/haloring-wordmark.png" alt="HALORING" loading="lazy">
   </footer>
   <dialog id="navigation" aria-labelledby="navigation-title">
     <form method="dialog"><button class="close" aria-label="关闭导航">×</button></form>
     <h2 id="navigation-title">HALORING</h2>
-    <nav><a href="home.html" aria-current="page">首页 <span>↗</span></a><a href="product.html">AI 女性戒指 <span>↗</span></a></nav>
+    <nav><a href="home.html" aria-current="page">首页 <span>↗</span></a><a href="brand.html">品牌理念 <span>↗</span></a><a href="product.html">AI 女性戒指 <span>↗</span></a><a href="support.html">使用与服务 <span>↗</span></a></nav>
   </dialog>
-  <script src="home-scroll.js?v=daily-pan-3" defer></script>
+  <script src="home-scroll.js?v=home-swipe-2" defer></script>
 </body>
 </html>

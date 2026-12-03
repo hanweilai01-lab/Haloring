@@ -1,11 +1,11 @@
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#f7f2e9;color:#24211f;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+html,body{margin:0;width:100%;height:100%;background:#f7f2e9;color:#24211f;font-family:"HaloSite",sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,summary:focus-visible{outline:2px solid #907656;outline-offset:3px}
 main{height:100svh;min-height:540px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#f7f2e9}
 header{height:78px;flex:none;display:flex;align-items:flex-start;justify-content:space-between;padding:30px 31px 0;position:relative;z-index:10}
 .mobile-brandbar,.mobile-meta,.mobile-intro,.style-caption{display:none}
-.brand{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:31px;letter-spacing:-1.5px;white-space:nowrap}
+.brand{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-family:"HaloSite",sans-serif;font-style:italic;font-size:31px;letter-spacing:-1.5px;white-space:nowrap}
 .steps{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:1.15px;white-space:nowrap}
 .steps button{padding:7px 0;color:#a6a1a0;text-transform:uppercase}
 .steps button[aria-current=step]{color:#292524}
@@ -19,7 +19,7 @@ header{height:78px;flex:none;display:flex;align-items:flex-start;justify-content
 #products canvas{width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
 #hint{position:absolute;left:0;bottom:0;width:100%;text-align:center;font-size:10px;color:#aaa39f;letter-spacing:1px;pointer-events:none;opacity:0}
 .controls{flex:none;text-align:center;padding:15px 22px max(25px,env(safe-area-inset-bottom));position:relative;z-index:10;background:linear-gradient(180deg,#f2f0f000 0%,#eceaea 100%)}
-h1{font-family:"Songti SC",SimSun,Georgia,serif;font-size:18px;font-weight:400;letter-spacing:.5px;margin:0 0 21px}
+h1{font-family:"HaloSite",sans-serif;font-size:18px;font-weight:400;letter-spacing:.5px;margin:0 0 21px}
 .control-row{display:flex;align-items:center;justify-content:center;gap:31px;min-height:48px}
 #options{display:flex;justify-content:center;gap:1px}
 #options button{font-size:11px;font-weight:600;min-width:68px;min-height:48px;padding:13px 13px;white-space:nowrap;letter-spacing:.4px;transition:background .25s,box-shadow .25s}
@@ -27,7 +27,7 @@ h1{font-family:"Songti SC",SimSun,Georgia,serif;font-size:18px;font-weight:400;l
 #next,#continue{background:#151414;color:#fff;min-width:140px;min-height:48px;padding:14px 23px;font-size:11px;font-weight:600;letter-spacing:.5px}
 #next:hover,#continue:hover{background:#302927}
 #back{font-size:25px;width:28px;color:#827a76;line-height:1}
-#selection{font-family:"Songti SC",SimSun,serif;font-size:12px;color:#a7a09d;margin:26px 0 0;letter-spacing:.5px}
+#selection{font-family:"HaloSite",sans-serif;font-size:12px;color:#a7a09d;margin:26px 0 0;letter-spacing:.5px}
 .tuning{position:absolute;z-index:15;right:13px;bottom:190px;width:min(340px,calc(100% - 26px));max-height:calc(100svh - 290px);overflow-y:auto;background:#f8f7f6f2;box-shadow:0 6px 28px #3b302511;border:1px solid #e6e1de;border-radius:2px}
 .tuning:not([open]){width:auto;background:transparent;box-shadow:none;border:0}
 .tuning summary{cursor:pointer;list-style:none;font-size:10px;letter-spacing:.5px;color:#8b817c;text-align:center;padding:9px}
@@ -72,7 +72,7 @@ h1{font-family:"Songti SC",SimSun,Georgia,serif;font-size:18px;font-weight:400;l
 .surface-note{margin:9px 0 0;font-size:9px;line-height:1.5;color:#9a8c84}
 dialog{border:0;background:#f8f6f5;max-width:350px;width:calc(100% - 40px);padding:35px 24px;text-align:center}
 dialog::backdrop{background:#29242166;backdrop-filter:blur(5px)}
-dialog h2{font-family:serif;font-weight:400;font-size:23px}
+dialog h2{font-family:"HaloSite",sans-serif;font-weight:400;font-size:23px}
 dialog p{font-size:14px;line-height:1.8}
 #close{position:absolute;right:8px;top:6px;font-size:25px}
 #continue{margin-top:15px}
@@ -81,11 +81,11 @@ dialog p{font-size:14px;line-height:1.8}
   header{height:96px;padding:0 20px;display:flex;flex-direction:column;align-items:stretch;border-bottom:1px solid #d9cdbd}
   .steps,.brand,.page{display:none}
   .mobile-brandbar{height:62px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
-  .mobile-brand{justify-self:center;color:#77451f;font-family:"Times New Roman",Georgia,serif;font-size:36px;letter-spacing:1px;line-height:1}
+  .mobile-brand{justify-self:center;color:#77451f;font-family:"HaloSite",sans-serif;font-size:36px;letter-spacing:1px;line-height:1}
   .menu-toggle,.mobile-next{width:32px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4b3525}
   .menu-toggle{gap:6px}
   .menu-toggle span{width:16px;height:1.5px;background:#4b3525}
-  .mobile-next{font-family:Arial,sans-serif;font-size:31px;font-weight:200;line-height:1}
+  .mobile-next{font-family:"HaloSite",sans-serif;font-size:31px;font-weight:200;line-height:1}
   .mobile-meta{height:32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #cbbba7;color:#765c46;font-size:10px;letter-spacing:1.7px}
   header.mobile-nav-open .steps{position:absolute;top:95px;left:0;right:0;z-index:12;display:flex;justify-content:center;padding:12px;background:#f7f2e9;box-shadow:0 6px 12px #55402a14}
   header.mobile-nav-open .steps .future-step{display:none}
@@ -95,9 +95,9 @@ dialog p{font-size:14px;line-height:1.8}
   .intro-description{margin:17px 0 0;color:#5e5147;font-size:15px;line-height:1.55;letter-spacing:.2px}
   #stage{min-height:230px}
   .controls{padding:0 15px max(24px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#f7f2e900 0%,#f7f2e9 24%)}
-  .style-caption{display:block;margin:0 0 12px;color:#b9aa9b;font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:1.1px}
+  .style-caption{display:block;margin:0 0 12px;color:#b9aa9b;font-family:"HaloSite",sans-serif;font-size:11px;letter-spacing:1.1px}
   h1{font-size:0;margin:0 0 25px;line-height:1}
-  h1::after{content:attr(data-mobile-title);font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;font-weight:400;letter-spacing:1px;color:#544338}
+  h1::after{content:attr(data-mobile-title);font-family:"HaloSite",sans-serif;font-size:17px;font-weight:400;letter-spacing:1px;color:#544338}
   .control-row{gap:6px;flex-wrap:wrap}
   #options{width:100%;order:0;gap:1px}
   #options button{flex:1;min-width:0;max-width:110px;min-height:44px;padding:10px 5px;border-radius:0;background:#fff9;font-size:12px;font-weight:400;letter-spacing:2px;color:#87796d}

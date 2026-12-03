@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f2f0f0">
   <title>戒指 · 产品展示</title>
-  <link rel="stylesheet" href="style.css?v=model-loading-1">
+  <link rel="stylesheet" href="typography.css?v=site-fonts-1">
+  <link rel="stylesheet" href="style.css?v=site-fonts-1">
+  <link rel="stylesheet" href="scroll-reveal.css?v=scroll-reveal-3">
+  <script src="scroll-reveal.js?v=scroll-reveal-4" defer></script>
 </head>
 <body>
   <main id="page-top">
@@ -34,7 +37,7 @@
       <div id="products"></div>
       <p id="hint">轻扫或点选，探索戒指</p>
     </section>
-    <details class="tuning">
+    <details class="tuning" hidden>
       <summary>材质、光影与动画调节</summary>
       <div class="surface-controls">
         <div class="surface-heading">戒指材质 <span id="surface-ring-name">戒指三</span></div>
@@ -174,8 +177,8 @@
       <p class="footer-tagline">IN TUNE WITH YOU / 与你同频</p>
       <a class="back-top" href="#page-top">回到顶部<span aria-hidden="true">↗</span></a>
       <nav class="footer-nav" aria-label="页脚导航">
-        <div><h3>探索 HALORING</h3><a href="#page-top">AI 女性戒指 <span>›</span></a><button type="button" data-preview-page="Halo AI">Halo AI <span>›</span></button><button type="button" data-preview-page="App 体验">App 体验 <span>›</span></button></div>
-        <div><h3>与我们同行</h3><button type="button" data-preview-page="品牌理念">品牌理念 <span>›</span></button><button type="button" onclick="document.getElementById('care-faq').showModal()">常见问题与支持 <span>›</span></button><button type="button" onclick="document.getElementById('purchase-info').showModal()">购买与官方信息 <span>›</span></button></div>
+        <div><h3>探索 HALORING</h3><a href="#page-top">AI 女性戒指 <span>›</span></a><a href="ai.html">Halo AI <span>›</span></a><button type="button" data-preview-page="App 体验">App 体验 <span>›</span></button></div>
+        <div><h3>与我们同行</h3><a href="brand.html">品牌理念 <span>›</span></a><a href="support.html">常见问题与支持 <span>›</span></a><button type="button" onclick="document.getElementById('purchase-info').showModal()">购买与官方信息 <span>›</span></button></div>
       </nav>
       <div class="footer-legal"><span>© 2026 HALORING</span><button type="button" onclick="document.getElementById('preview-info').showModal()">预览数据说明</button></div>
       <div class="footer-wordmark" role="img" aria-label="HALORING"><img src="assets/footer-reference.png" alt="" loading="lazy"></div>
@@ -201,4 +204,3 @@
   <script type="module" src="three-app.js?v=model-loading-1" onerror="document.getElementById('stage').classList.replace('is-loading','is-error')"></script>
 </body>
 </html>
-

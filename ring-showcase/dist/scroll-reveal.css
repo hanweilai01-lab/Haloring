@@ -1,0 +1,52 @@
+[data-scroll-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  filter: blur(4px);
+}
+
+[data-scroll-reveal="revealing"] {
+  animation: scroll-reveal-in 760ms cubic-bezier(.22, .72, .25, 1) both;
+  will-change: opacity, transform, filter;
+}
+
+[data-scroll-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: none;
+  will-change: auto;
+}
+
+@keyframes scroll-reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.home-stage .story-scene.is-active :is(h1, h2, .learn-more) {
+  animation: scroll-reveal-in 760ms cubic-bezier(.22, .72, .25, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal="pending"],
+  [data-scroll-reveal="revealing"],
+  [data-scroll-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .home-stage .story-scene.is-active :is(h1, h2, .learn-more) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
