@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>材质读取</title>
+<pre id="result"></pre><div id="downloads"></div>
+<script>
+const output = { tuning: localStorage.getItem('ring-tuning-v2'), surface: localStorage.getItem('ring-surface-v1'), textures: [] };
+const request = indexedDB.open('haloring-textures', 1);
+request.onsuccess = () => {
+  const db = request.result;
+  const all = db.transaction('textures', 'readonly').objectStore('textures').getAll();
+  all.onsuccess = () => {
+    for (const [index, record] of all.result.entries()) {
+      output.textures.push({ index, name: record.name, mode: record.mode, directX: record.directX, size: record.blob.size, type: record.blob.type });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(record.blob);
+      link.download = `haloring-material-${index}.png`;
+      link.textContent = `${index}: ${record.name}`;
+      document.querySelector('#downloads').append(link, document.createElement('br'));
+    }
+    document.querySelector('#result').textContent = JSON.stringify(output, null, 2);
+    db.close();
+  };
+};
+</script>

@@ -151,14 +151,88 @@ function queueStoryUpdate() {
 
 window.addEventListener('scroll', queueStoryUpdate, { passive: true });
 window.addEventListener('resize', () => { resizeCanvas(); queueStoryUpdate(); });
-const brandVideo = document.querySelector('.brand-video-media');
-if (brandVideo && 'IntersectionObserver' in window) {
-  new IntersectionObserver(entries => {
+const sectionVideos = document.querySelectorAll('.brand-video-media, .home-sensing-video');
+if (sectionVideos.length && 'IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) brandVideo.play().catch(() => {});
-      else brandVideo.pause();
+      if (entry.isIntersecting) entry.target.play().catch(() => {});
+      else entry.target.pause();
     }
-  }, { threshold: 0.1 }).observe(brandVideo);
+  }, { threshold: 0.1 });
+  sectionVideos.forEach(video => videoObserver.observe(video));
+}
+const carousel = document.querySelector('.home-daily-image');
+if (carousel) {
+  const track = carousel.querySelector('.home-daily-track');
+  const slides = [...track.querySelectorAll('.home-daily-slide')];
+  const dots = [...carousel.querySelectorAll('.home-daily-dots button')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = 0;
+
+  slides.forEach((slide, index) => {
+    const image = slide.querySelector('img');
+    const positionImage = () => {
+      slide.scrollLeft = index === 0 ? 0 : Math.max(0, (slide.scrollWidth - slide.clientWidth) / 2);
+    };
+    if (image.complete) positionImage();
+    else image.addEventListener('load', positionImage, { once: true });
+
+    let dragStart;
+    slide.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      dragStart = { x: event.clientX, left: slide.scrollLeft, overflow: 0 };
+      slide.setPointerCapture(event.pointerId);
+      slide.classList.add('is-dragging');
+    });
+    slide.addEventListener('pointermove', event => {
+      if (!dragStart) return;
+      const target = dragStart.left - (event.clientX - dragStart.x);
+      const max = Math.max(0, slide.scrollWidth - slide.clientWidth);
+      const position = Math.max(0, Math.min(max, target));
+      slide.scrollLeft = position;
+      dragStart.overflow = target - position;
+    });
+    slide.addEventListener('pointerup', () => {
+      if (dragStart?.overflow > 55) showSlide(index + 1);
+      else if (dragStart?.overflow < -55) showSlide(index - 1);
+      dragStart = undefined;
+      slide.classList.remove('is-dragging');
+    });
+    const stopDrag = () => { dragStart = undefined; slide.classList.remove('is-dragging'); };
+    slide.addEventListener('pointercancel', stopDrag);
+    slide.addEventListener('lostpointercapture', stopDrag);
+  });
+
+  function showSlide(index) {
+    activeIndex = (index + dots.length) % dots.length;
+    track.scrollTo({ left: activeIndex * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    dots.forEach((dot, position) => {
+      dot.classList.toggle('is-active', position === activeIndex);
+      if (position === activeIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  }
+
+  carousel.querySelector('.home-daily-prev').addEventListener('click', () => showSlide(activeIndex - 1));
+  carousel.querySelector('.home-daily-next').addEventListener('click', () => showSlide(activeIndex + 1));
+  dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  track.addEventListener('scroll', () => {
+    const index = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    if (index !== activeIndex) {
+      activeIndex = index;
+      dots.forEach((dot, position) => {
+        dot.classList.toggle('is-active', position === index);
+        if (position === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+  }, { passive: true });
 }
 resizeCanvas();
 updateStory();

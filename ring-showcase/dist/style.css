@@ -12,6 +12,9 @@ header{height:78px;flex:none;display:flex;align-items:flex-start;justify-content
 .steps span,.future-step{color:#aaa4a2}
 .page{font-size:10px;color:#77716e;letter-spacing:1.2px}
 #stage{flex:1;min-height:260px;position:relative;touch-action:pan-y}
+#stage.is-loading::before,#stage.is-error::before{position:absolute;z-index:1;inset:0;display:grid;place-items:center;color:#8d7b6a;font-size:12px;letter-spacing:.12em;pointer-events:none}
+#stage.is-loading::before{content:"戒指加载中…"}
+#stage.is-error::before{content:"戒指暂时无法显示，请刷新重试"}
 #products{position:absolute;inset:0}
 #products canvas{width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
 #hint{position:absolute;left:0;bottom:0;width:100%;text-align:center;font-size:10px;color:#aaa39f;letter-spacing:1px;pointer-events:none;opacity:0}

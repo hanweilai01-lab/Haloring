@@ -251,6 +251,7 @@ function installSolidFade(group) {
 }
 
 const rings = styleNames.map((_, index) => makeRing(index));
+let productsReady = false;
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let tuning = {
@@ -837,7 +838,11 @@ applyLighting();
 surfaceSettings.forEach((_, index) => applySurfaceTexture(index));
 surfaceSettings.forEach((_, index) => applyInnerRotation(index));
 updateSurfaceColor(displayedColor);
-ringVariants.forEach((_, index) => installProductRing(index));
+Promise.all(ringVariants.map((_, index) => installProductRing(index))).then(() => {
+  productsReady = true;
+  $('#stage').classList.remove('is-loading');
+  if (!rings.some((ring) => ring.userData.productRing)) $('#stage').classList.add('is-error');
+});
 
 function renderFrame(now) {
   const instant = reducedMotion.matches;
@@ -884,7 +889,7 @@ function renderFrame(now) {
     group.rotation.y = restingYaw + seconds * Number(tuning.speed) * 0.000002;
     group.rotation.z = 0;
     group.userData.product.rotation.set(pose.rx, pose.ry, pose.rz);
-    const productVisible = opacity > 0.005;
+    const productVisible = productsReady && Boolean(group.userData.productRing) && opacity > 0.005;
     group.userData.product.visible = productVisible;
     groundRing(group);
   }
