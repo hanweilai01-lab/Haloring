@@ -13,7 +13,7 @@ const metalColors = [0xe9c98a, 0xd9dce0, 0xca9786];
 const ringVariants = [
   { file: 'HALORING_Ring_Brushed_Gold.glb', color: metalColors[0], material: 0, normalGain: 2 },
   { file: 'HALORING_Ring_Brushed_Silver.glb', color: metalColors[1], material: 1, normalGain: 2 },
-  { file: 'HALORING_Ring_Brushed_Deep_Rose_v2.glb', color: metalColors[2], material: 2 },
+  { file: 'HALORING_Ring_Brushed_Deep_Rose_v2.glb', color: metalColors[2], material: 2, normalGain: 2 },
   { file: 'HALORING_Ring_White_Ceramic.glb', color: 0xf0efeb, material: 1, ceramic: true },
 ];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -270,14 +270,14 @@ try {
   // Rendering does not require storage access.
 }
 const surfaceDefaults = [
-  { finish: 'custom', strength: 42, normalStrength: 199, scale: 5, outerColor: null, innerColor: '#e9c98a', innerRotation: -86 },
-  { finish: 'custom', strength: 42, normalStrength: 178, scale: 6, outerColor: null, innerColor: null, innerRotation: -85 },
-  { finish: 'custom', strength: 42, normalStrength: 160, scale: 3, outerColor: null, innerColor: '#af7f6e', innerRotation: -65 },
+  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: '#e9c98a', innerRotation: -86 },
+  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: null, innerRotation: -85 },
+  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: '#af7f6e', innerRotation: -65 },
   { finish: 'smooth', strength: 82, normalStrength: 117, scale: 3, outerColor: null, innerColor: '#d9dce0', innerRotation: -91 },
 ];
 let surfaceSettings = surfaceDefaults.map((setting) => ({ ...setting }));
 try {
-  const saved = JSON.parse(localStorage.getItem('ring-surface-v1') || '[]');
+  const saved = JSON.parse(localStorage.getItem('ring-surface-v2') || '[]');
   if (Array.isArray(saved)) surfaceSettings = surfaceSettings.map((setting, index) => ({
     finish: ['smooth', 'brushed', 'satin', 'custom'].includes(saved[index]?.finish) ? saved[index].finish : setting.finish,
     strength: THREE.MathUtils.clamp(Number(saved[index]?.strength ?? setting.strength), 0, 100),
@@ -355,7 +355,7 @@ async function loadBundledTexture() {
     await new Promise((resolve, reject) => {
       image.onload = resolve;
       image.onerror = () => reject(new Error('内置法线贴图加载失败'));
-      image.src = './assets/ring-brushed-normal.png';
+      image.src = new URL('./assets/ring-brushed-normal.png', import.meta.url).href;
     });
     const source = document.createElement('canvas');
     source.width = image.naturalWidth;
@@ -476,7 +476,10 @@ function applySurfaceTexture(index) {
   const mapChanged = material.bumpMap !== bumpMap || material.normalMap !== normalMap ||
     material.roughnessMap !== roughnessMap;
   material.bumpMap = bumpMap;
-  material.bumpScale = (setting.finish === 'custom' ? 0.06 : setting.finish === 'satin' ? 0.0035 : 0.006)
+  // The generated brushed fallback is a height map, so it needs a stronger
+  // displacement than the bundled normal map to remain visible on Cloudflare
+  // deployments where a static asset may be absent or served from a rewritten path.
+  material.bumpScale = (setting.finish === 'custom' ? 0.06 : setting.finish === 'brushed' ? 0.32 : 0.006)
     * setting.strength / 100;
   material.normalMap = normalMap;
   // Compensate the gold/silver shells so their uploaded surface detail is clearer.
@@ -491,7 +494,7 @@ function applySurfaceTexture(index) {
 
 function saveSurfaceSettings() {
   try {
-    localStorage.setItem('ring-surface-v1', JSON.stringify(surfaceSettings));
+    localStorage.setItem('ring-surface-v2', JSON.stringify(surfaceSettings));
   } catch {}
 }
 
