@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#f2f0f0">
   <title>戒指 · 产品展示</title>
   <link rel="stylesheet" href="typography.css?v=site-fonts-1">
-  <link rel="stylesheet" href="style.css?v=site-fonts-1">
+  <link rel="stylesheet" href="style.css?v=product-header-1">
   <link rel="stylesheet" href="scroll-reveal.css?v=scroll-reveal-3">
+  <link rel="stylesheet" href="footer.css?v=shared-footer-2">
   <script src="scroll-reveal.js?v=scroll-reveal-4" defer></script>
 </head>
 <body>
@@ -15,7 +16,7 @@
     <header>
       <div class="mobile-brandbar">
         <button class="menu-toggle" id="mobile-menu" aria-label="打开页面导航"><span></span><span></span></button>
-        <a class="mobile-brand" href="home.html" aria-label="返回 HALORING 首页" style="text-decoration:none">HALORING</a>
+        <a class="mobile-brand" href="home.html" aria-label="返回 HALORING 首页"><img src="assets/haloring-wordmark.png" alt=""></a>
         <button class="mobile-next" id="mobile-next" aria-label="前往下一步">↗</button>
       </div>
       <div class="mobile-meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
@@ -101,7 +102,6 @@
     </section>
   </main>
   <div class="product-story">
-    <div class="story-divider" aria-hidden="true"></div>
     <section class="craft-section" aria-labelledby="craft-title">
       <div class="story-copy">
         <p class="story-eyebrow">CRAFT</p>
@@ -109,7 +109,7 @@
         <p class="story-description">曜金、雾银与暮玫采用钛合金外壳，<br>月瓷采用白色陶瓷外壳。<br>四款均为原色银色钛合金内壳。</p>
       </div>
       <div class="craft-macro" role="img" aria-label="金属外壳拉丝纹理特写">
-        <img src="assets/craft-reference.png" alt="" loading="lazy" width="579" height="1842">
+        <video class="product-section-video" data-src="assets/product-craft-video.mp4" poster="assets/product-craft-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
     </section>
     <section class="sensing-section story-copy" aria-labelledby="sensing-title">
@@ -124,7 +124,7 @@
       </div>
     </section>
     <div class="sensor-macro" role="img" aria-label="戒指内圈传感器特写">
-      <img src="assets/sensing-reference.png" alt="" loading="lazy" width="474" height="1122">
+      <video class="product-section-video" data-src="assets/product-sensing-video.mp4" poster="assets/product-sensing-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>
     <section class="battery-section story-copy" aria-labelledby="battery-title">
       <p class="story-eyebrow">BATTERY LIFE</p>
@@ -172,16 +172,28 @@
         <a class="story-link" href="#style-selection">返回选择款式<span aria-hidden="true">↗</span></a>
       </div>
     </section>
-    <footer class="site-footer">
-      <svg class="footer-symbol" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 2C8 2 1 15 1 26S8 50 22 50C36 50 43 37 43 26S36 2 22 2Zm0 2c8 0 10 13 10 17 0 3 5 4 8 5-3 1-8 2-8 5 0 4-2 17-10 17S12 35 12 31c0-3-5-4-8-5 3-1 8-2 8-5C12 17 14 4 22 4Z" fill="currentColor"/></svg>
-      <p class="footer-tagline">IN TUNE WITH YOU / 与你同频</p>
-      <a class="back-top" href="#page-top">回到顶部<span aria-hidden="true">↗</span></a>
-      <nav class="footer-nav" aria-label="页脚导航">
-        <div><h3>探索 HALORING</h3><a href="#page-top">AI 女性戒指 <span>›</span></a><a href="ai.html">Halo AI <span>›</span></a><button type="button" data-preview-page="App 体验">App 体验 <span>›</span></button></div>
-        <div><h3>与我们同行</h3><a href="brand.html">品牌理念 <span>›</span></a><a href="support.html">常见问题与支持 <span>›</span></a><button type="button" onclick="document.getElementById('purchase-info').showModal()">购买与官方信息 <span>›</span></button></div>
+    <footer class="home-footer" aria-label="网站页脚">
+      <div class="home-footer-brand">
+        <img class="home-footer-emblem" src="assets/haloring-emblem.png" alt="HALORING 标志" loading="lazy">
+        <p>IN TUNE WITH YOU / 与你同频</p>
+      </div>
+      <a class="home-footer-top" href="#page-top">回到顶部 <span aria-hidden="true">↗</span></a>
+      <nav class="home-footer-nav" aria-label="页脚导航">
+        <div class="home-footer-column">
+          <h2>探索 HALORING</h2>
+          <a href="product.html">AI 女性戒指 <span aria-hidden="true">›</span></a>
+          <a href="ai.html">Halo AI <span aria-hidden="true">›</span></a>
+          <a href="app.html">App 体验 <span aria-hidden="true">›</span></a>
+        </div>
+        <div class="home-footer-column">
+          <h2>与我们同行</h2>
+          <a href="brand.html">品牌理念 <span aria-hidden="true">›</span></a>
+          <a href="support.html">常见问题与支持 <span aria-hidden="true">›</span></a>
+          <a href="product.html#purchase-care">购买与官方信息 <span aria-hidden="true">›</span></a>
+        </div>
       </nav>
-      <div class="footer-legal"><span>© 2026 HALORING</span><button type="button" onclick="document.getElementById('preview-info').showModal()">预览数据说明</button></div>
-      <div class="footer-wordmark" role="img" aria-label="HALORING"><img src="assets/footer-reference.png" alt="" loading="lazy"></div>
+      <div class="home-footer-legal"><span>© 2026 HALORING</span><a href="product.html#purchase-care">预览数据说明</a></div>
+      <img class="home-footer-wordmark" src="assets/haloring-wordmark.png" alt="HALORING" loading="lazy">
     </footer>
   </div>
   <dialog class="info-dialog" id="purchase-info" aria-labelledby="purchase-info-title"><form method="dialog"><button class="faq-close" aria-label="关闭">×</button></form><h2 id="purchase-info-title">购买与官方信息</h2><p>线上购买由 App 内 Halo Select 承接，开放时间、可售款式与交付安排以官方公布为准。</p><p>当前方案中核心 App 与 Halo AI 无需周期订阅。戒指与充电盒均适用一年有限保修，请保留购买凭证。</p></dialog>
@@ -201,6 +213,7 @@
     <p id="summary-text"></p>
     <button id="continue">返回展示</button>
   </dialog>
-  <script type="module" src="three-app.js?v=model-loading-1" onerror="document.getElementById('stage').classList.replace('is-loading','is-error')"></script>
+  <script src="product-video.js?v=product-video-3" defer></script>
+  <script type="module" src="three-app.js?v=bundled-normal-1" onerror="document.getElementById('stage').classList.replace('is-loading','is-error')"></script>
 </body>
 </html>

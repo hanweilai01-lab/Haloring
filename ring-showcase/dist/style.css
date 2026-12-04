@@ -78,15 +78,16 @@ dialog p{font-size:14px;line-height:1.8}
 #continue{margin-top:15px}
 @media all{
   main{width:100%;max-width:560px;min-height:780px;margin-inline:auto}
-  header{height:96px;padding:0 20px;display:flex;flex-direction:column;align-items:stretch;border-bottom:1px solid #d9cdbd}
+  header{height:96px;padding:0 20px;display:flex;flex-direction:column;align-items:stretch;border-bottom:0}
   .steps,.brand,.page{display:none}
-  .mobile-brandbar{height:62px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
-  .mobile-brand{justify-self:center;color:#77451f;font-family:"HaloSite",sans-serif;font-size:36px;letter-spacing:1px;line-height:1}
-  .menu-toggle,.mobile-next{width:32px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4b3525}
-  .menu-toggle{gap:6px}
-  .menu-toggle span{width:16px;height:1.5px;background:#4b3525}
-  .mobile-next{font-family:"HaloSite",sans-serif;font-size:31px;font-weight:200;line-height:1}
-  .mobile-meta{height:32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #cbbba7;color:#765c46;font-size:10px;letter-spacing:1.7px}
+  .mobile-brandbar{height:74px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
+  .mobile-brand{justify-self:center;display:flex;align-items:center;justify-content:center;width:calc(55vw - 22px);max-width:286px;height:100%;transform:translateY(3px)}
+  .mobile-brand img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+  .menu-toggle,.mobile-next{width:32px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#392619}
+  .menu-toggle{gap:6px;align-items:flex-start;padding:0 0 0 4px;transform:translateY(4px)}
+  .menu-toggle span{width:16px;height:1.5px;background:#392619}
+  .mobile-next{font-family:"HaloSite",sans-serif;font-size:clamp(25px,5.6vw,34px);font-weight:200;line-height:1}
+  .mobile-meta{height:22px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c9bdac;color:#6b5544;font-size:10px;letter-spacing:1.7px}
   header.mobile-nav-open .steps{position:absolute;top:95px;left:0;right:0;z-index:12;display:flex;justify-content:center;padding:12px;background:#f7f2e9;box-shadow:0 6px 12px #55402a14}
   header.mobile-nav-open .steps .future-step{display:none}
   .mobile-intro{display:block;flex:none;text-align:center;padding:clamp(30px,6.5svh,62px) 14px 0;height:clamp(190px,26svh,255px);color:#392619}
@@ -110,20 +111,19 @@ dialog p{font-size:14px;line-height:1.8}
   main:has(.tuning[open]) .controls{visibility:hidden}
 }
 .product-story{width:100%;max-width:560px;margin:0 auto;overflow:hidden;background:#f7f2e9;color:#302821}
-.story-divider{width:36%;height:7px;margin:50px auto 96px;border-radius:8px;background:#3c291b}
+.craft-section{padding-top:153px}
 .story-copy{position:relative;z-index:1;padding-inline:clamp(24px,6.4vw,36px)}
 .story-eyebrow{margin:0 0 22px;color:#8b542c;font-size:14px;letter-spacing:2px;line-height:1.5}
 .product-story h2{margin:0 0 24px;font-size:clamp(29px,8.3vw,47px);line-height:1.32;font-weight:600;letter-spacing:.2px}
 .story-description{margin:0;color:#6b5d52;font-size:clamp(14px,3.6vw,20px);line-height:1.75}
 .craft-macro{position:relative;width:100%;aspect-ratio:579/930;margin-top:-45px;overflow:hidden;isolation:isolate;mask-image:linear-gradient(to bottom,transparent,black 15%,black 76%,transparent 100%)}
-.craft-macro img{position:absolute;top:-58.065%;left:0;display:block;width:100%;height:auto;max-width:none}
+.product-section-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .sensing-section{padding-top:100px;padding-bottom:0}
 .sensor-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;row-gap:clamp(56px,16vw,88px);padding:clamp(48px,14vw,78px) 18px 40px}
 .sensor-grid h3{margin:0 0 8px;color:#80501f;font-size:clamp(27px,7vw,39px);line-height:1.2;font-weight:500;white-space:nowrap}
 .sensor-grid p{margin:0 0 8px;font-size:clamp(15px,3.8vw,21px);line-height:1.4;font-weight:600}
 .sensor-grid span{color:#6b5d52;font-size:clamp(13px,3.2vw,18px);line-height:1.5}
 .sensor-macro{position:relative;width:100%;aspect-ratio:474/370;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,black 12%,black 80%,transparent)}
-.sensor-macro img{position:absolute;top:-118.919%;left:0;width:100%;height:auto;display:block;max-width:none}
 .battery-section{padding-top:clamp(55px,16vw,90px);padding-bottom:max(50px,env(safe-area-inset-bottom))}
 .battery-section .story-eyebrow{font-size:12px;margin-bottom:18px}
 .battery-section{padding-bottom:0}

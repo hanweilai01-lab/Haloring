@@ -255,13 +255,13 @@ let productsReady = false;
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let tuning = {
-  reflection: 82,
-  metalness: 96,
-  roughness: 18,
-  light: 68,
-  shadow: 65,
+  reflection: 27,
+  metalness: 100,
+  roughness: 53,
+  light: 42,
+  shadow: 100,
   spacing: 28,
-  focus: 132,
+  focus: 130,
   speed: 0,
 };
 try {
@@ -269,15 +269,12 @@ try {
 } catch {
   // Rendering does not require storage access.
 }
-const surfaceDefaults = styleNames.map((_, index) => ({
-  finish: index === 2 ? 'smooth' : 'brushed',
-  strength: 42,
-  normalStrength: 160,
-  scale: 3,
-  outerColor: null,
-  innerColor: null,
-  innerRotation: 0,
-}));
+const surfaceDefaults = [
+  { finish: 'custom', strength: 42, normalStrength: 199, scale: 5, outerColor: null, innerColor: '#e9c98a', innerRotation: -86 },
+  { finish: 'custom', strength: 42, normalStrength: 178, scale: 6, outerColor: null, innerColor: null, innerRotation: -85 },
+  { finish: 'custom', strength: 42, normalStrength: 160, scale: 3, outerColor: null, innerColor: '#af7f6e', innerRotation: -65 },
+  { finish: 'smooth', strength: 82, normalStrength: 117, scale: 3, outerColor: null, innerColor: '#d9dce0', innerRotation: -91 },
+];
 let surfaceSettings = surfaceDefaults.map((setting) => ({ ...setting }));
 try {
   const saved = JSON.parse(localStorage.getItem('ring-surface-v1') || '[]');
@@ -349,6 +346,36 @@ async function restoreTextures() {
       $('#texture-storage-status').textContent = '未能读取本地贴图，请检查浏览器存储权限。';
     }
   }));
+}
+
+async function loadBundledTexture() {
+  if ([0, 1, 2].every(index => customSurfaceSources[index])) return;
+  try {
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error('内置法线贴图加载失败'));
+      image.src = './assets/ring-brushed-normal.png';
+    });
+    const source = document.createElement('canvas');
+    source.width = image.naturalWidth;
+    source.height = image.naturalHeight;
+    source.getContext('2d').drawImage(image, 0, 0);
+    for (const index of [0, 1, 2]) {
+      if (customSurfaceSources[index]) continue;
+      customSurfaceSources[index] = source;
+      customSurfaceNames[index] = '04_Normal_DirectX.png';
+      customSurfaceModes[index] = 'normal';
+      customNormalDirectX[index] = true;
+      prepareCustomSurface(index);
+    }
+    refreshSurfaceControls();
+  } catch (error) {
+    console.error(error);
+    for (const index of [0, 1, 2]) {
+      if (!customSurfaceSources[index]) surfaceSettings[index].finish = 'brushed';
+    }
+  }
 }
 
 function makeSurfaceCanvas(finish) {
@@ -838,7 +865,8 @@ applyLighting();
 surfaceSettings.forEach((_, index) => applySurfaceTexture(index));
 surfaceSettings.forEach((_, index) => applyInnerRotation(index));
 updateSurfaceColor(displayedColor);
-Promise.all(ringVariants.map((_, index) => installProductRing(index))).then(() => {
+Promise.resolve().then(restoreTextures).then(loadBundledTexture)
+  .then(() => Promise.all(ringVariants.map((_, index) => installProductRing(index)))).then(() => {
   productsReady = true;
   $('#stage').classList.remove('is-loading');
   if (!rings.some((ring) => ring.userData.productRing)) $('#stage').classList.add('is-error');
@@ -1090,4 +1118,3 @@ new ResizeObserver(() => {
 }).observe(host);
 refresh();
 resize();
-restoreTextures();

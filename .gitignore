@@ -1,1 +1,6 @@
 .tools/
+.access.env
+ring-showcase/.access.env
+ring-showcase/.access-server*.log
+__pycache__/
+*.py[cod]

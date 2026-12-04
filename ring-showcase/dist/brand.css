@@ -7,7 +7,7 @@ body{margin:0;background:#f8f2e8;font-family:"HaloSite",sans-serif}
 .brand-story section{position:absolute;z-index:1;left:0;width:100%}
 .hero{top:0;height:31.44%;color:white}
 .hero-video{position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
-.brand-header,.hero-copy,.home-indicator{z-index:1}
+.brand-header,.hero-copy{z-index:1}
 .brand-header{position:absolute;top:0;left:0;width:100%;padding:2.1cqw 6.1cqw 0}
 .brand-nav{display:flex;align-items:center;justify-content:space-between;height:10.4cqw}
 .menu-link{display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;width:9cqw;height:8cqw}
@@ -21,7 +21,6 @@ body{margin:0;background:#f8f2e8;font-family:"HaloSite",sans-serif}
 .hero h1{margin:0;font-size:10.8cqw;line-height:1.38;font-weight:600;letter-spacing:.2cqw}
 .story-button{display:flex;align-items:center;justify-content:center;gap:2.7cqw;width:42cqw;height:12.2cqw;margin:10.5cqw auto 0;border:1px solid rgba(255,255,255,.85);border-radius:100px;color:#fff;text-decoration:none;font-size:3.5cqw}
 .story-button span{font-size:5.4cqw;line-height:1}
-.home-indicator{position:absolute;left:32.25%;bottom:2.2%;width:35.5%;height:1.4cqw;border-radius:100px;background:#fff}
 .belief{top:31.44%;height:33.3%;color:#2b221e;text-align:center}
 .belief-video{position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .35s ease;pointer-events:none}
 .belief-video.is-ready{opacity:1}
@@ -52,19 +51,4 @@ body{margin:0;background:#f8f2e8;font-family:"HaloSite",sans-serif}
 .vision-description{margin:4.3cqw 0 5.6cqw;color:#6d584b;font-size:3.5cqw;line-height:1.52}
 .vision-link{display:flex;align-items:center;justify-content:space-between;width:100%;height:13cqw;margin-top:4cqw;padding:0 5cqw;border:1px solid #dfd3c5;border-radius:100px;color:#3b2b21;text-decoration:none;font-size:3.5cqw}
 .vision-link span{font-size:5cqw;font-weight:300}
-.brand-footer{position:relative;width:100%;height:151.6cqw;padding:0 4cqw;background:#f8f2e8;color:#4b2c19}
-.footer-emblem{position:absolute;top:6cqw;left:4cqw;width:8cqw;height:10cqw;border:1.3cqw solid #75451f;border-radius:50%}
-.footer-emblem:before,.footer-emblem:after{content:"";position:absolute;top:39%;width:2.5cqw;height:1.9cqw;background:#f8f2e8}
-.footer-emblem:before{left:-2cqw}.footer-emblem:after{right:-2cqw}
-.footer-tagline{position:absolute;top:20.1cqw;left:4cqw;margin:0;font-size:2.9cqw;letter-spacing:.16cqw}
-.footer-top{position:absolute;top:38.4cqw;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;height:8cqw;border-bottom:1px solid #735038;color:#674023;text-decoration:none;font-size:3.4cqw}
-.footer-top span{font-size:5cqw;font-weight:300}
-.footer-columns{position:absolute;top:59.8cqw;left:4cqw;right:4cqw;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
-.footer-columns div{display:flex;flex-direction:column;align-items:flex-start}
-.footer-columns h2{margin:0 0 7.6cqw;font-size:3.2cqw;font-weight:500;color:#3b2d25}
-.footer-columns a{display:flex;align-items:center;gap:2cqw;min-height:11.7cqw;color:#6f5648;text-decoration:none;font-size:3cqw;white-space:nowrap}
-.footer-columns a span{font-size:4.5cqw;font-weight:200}
-.footer-meta{position:absolute;top:122cqw;left:4cqw;right:4cqw;display:flex;justify-content:space-between;font-size:2.8cqw;color:#6d5143}
-.footer-meta a{color:#603716;text-decoration:none}
-.footer-wordmark{position:absolute;left:3cqw;right:3cqw;bottom:5cqw;overflow:hidden;color:#73431c;font-family:"HaloSite",sans-serif;font-size:17.7cqw;line-height:1;letter-spacing:-1.5cqw;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

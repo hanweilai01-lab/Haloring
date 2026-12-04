@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+html{scroll-snap-type:y proximity}
 html,body{margin:0;background:#f7f2e9;color:#392619;font-family:"HaloSite",sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
@@ -22,7 +23,8 @@ dialog::backdrop{background:#39261966}
 .close{float:right;font-size:28px}
 dialog h2{font-family:"HaloSite",sans-serif;font-weight:400;color:#77451f}
 nav a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid #d6cbbd}
-.home-scroll{height:650svh;min-height:0;aspect-ratio:auto;overflow:visible}
+.home-scroll{height:400svh;min-height:0;aspect-ratio:auto;overflow:visible}
+.brand-intro,.home-sensing,.home-daily,.home-purchase{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
 .home-stage{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#f7f2e9}
 .home-header{z-index:10;pointer-events:none}
 .home-header a,.home-header button{pointer-events:auto}
@@ -62,14 +64,15 @@ nav a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px s
 .scene-two .learn-more,.scene-three .learn-more{color:#392619;border-color:#9d9184}
 .scene-two .learn-more:hover,.scene-three .learn-more:hover{background:#ede3d6}
 .scene-four .learn-more{color:#392619;border-color:#9d9184}
-.story-scene h1,.story-scene h2{top:64.5%;left:0;width:100%;padding:0 3%;text-align:center;color:#392619;font-size:clamp(40px,11.5vw,65px);font-weight:700;line-height:1.22;letter-spacing:0}
+.story-scene h1,.story-scene h2{top:64.5%;left:0;width:100%;padding:0 3%;text-align:center;color:#392619;font-size:clamp(40px,11.5vw,65px);font-weight:500;line-height:1.22;letter-spacing:0}
+.scene-one h1{font-weight:500}
 .scene-four h2{top:64.5%;padding:0 2%;text-align:center;font-size:clamp(38px,10.6vw,60px)}
 .story-scene .learn-more{top:86.1%;left:31%;width:38%;height:4.3%;min-height:38px;font-size:clamp(13px,3.2vw,18px);font-weight:500;border-width:1px}
 .brand-intro{position:relative;width:100%;max-width:560px;margin:0 auto;background:#faf6ee;color:#392619;container-type:inline-size;text-align:center}
 .brand-intro-copy{position:relative;width:100%;aspect-ratio:585/1365;overflow:hidden;background:#faf6ee}
 .brand-intro-emblem{position:absolute;z-index:1;top:33.3%;left:32%;width:36%;aspect-ratio:500/521}
 .brand-intro-emblem img{display:block;width:100%;height:100%;object-fit:contain}
-.brand-intro-quote{position:absolute;z-index:1;top:66.55%;left:0;width:100%;margin:0;white-space:nowrap;font-size:4.7cqw;font-weight:600;letter-spacing:0.02em}
+.brand-intro-quote{position:absolute;z-index:1;top:66.55%;left:0;width:100%;margin:0;white-space:nowrap;font-size:4.7cqw;font-weight:500;letter-spacing:0.02em}
 .brand-intro-english{position:absolute;z-index:1;top:70.22%;left:0;width:100%;margin:0;font-size:2.35cqw;line-height:1.2;letter-spacing:0.25em}
 .brand-intro-byline{position:absolute;z-index:1;top:74.54%;left:0;width:100%;margin:0;font-size:2.85cqw;letter-spacing:0.04em}
 .brand-intro-belief{position:absolute;z-index:1;top:87.14%;left:0;width:100%;margin:0;font-size:2.65cqw;line-height:1.28;letter-spacing:0.01em}
@@ -80,12 +83,12 @@ nav a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px s
 .home-sensing::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(to bottom,transparent,rgba(11,35,32,.27) 46%,rgba(11,35,32,.36));pointer-events:none}
 .home-sensing-kicker,.home-sensing h2,.home-sensing-link{position:absolute;z-index:1;left:0;width:100%;margin:0}
 .home-sensing-kicker{top:62.5%;font-size:4.2cqw;line-height:1.3;color:#e2ded8}
-.home-sensing h2{top:67.4%;font-size:10.3cqw;font-weight:600;line-height:1.48;letter-spacing:.015em}
+.home-sensing h2{top:67.4%;font-size:10.3cqw;font-weight:500;line-height:1.48;letter-spacing:.015em}
 .home-sensing-link{left:31%;top:86%;width:38%;height:4.3%;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #e6e9e5;border-radius:100px;font-size:3.1cqw;line-height:1}
 .home-sensing-link:focus-visible{outline:2px solid #fff;outline-offset:5px}
 .home-daily{width:100%;max-width:560px;margin:0 auto;background:#faf6ee;color:#2e2825;container-type:inline-size}
 .home-daily-copy{position:relative;width:100%;aspect-ratio:594/635;padding:0 8%;overflow:hidden}
-.home-daily-copy h2{position:absolute;top:43.8%;left:8%;width:84%;margin:0;font-size:8cqw;font-weight:700;line-height:1.36;letter-spacing:0}
+.home-daily-copy h2{position:absolute;top:43.8%;left:8%;width:84%;margin:0;font-size:8cqw;font-weight:500;line-height:1.36;letter-spacing:0}
 .home-daily-copy p{position:absolute;top:66.5%;left:8%;width:84%;margin:0;font-size:3.55cqw;line-height:1.85;color:#655953;white-space:nowrap}
 .home-daily-copy a{position:absolute;top:84.5%;left:8%;display:inline-flex;gap:.5em;align-items:center;padding:0 1px 7px;border-bottom:1px solid #c5b9a9;font-size:2.9cqw;letter-spacing:.04em}
 .home-daily-copy a span{font-size:1.35em;line-height:.8}
@@ -101,26 +104,11 @@ nav a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px s
 .home-daily-dots{position:absolute;z-index:2;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:8px}
 .home-daily-dots button{width:7px;height:7px;padding:0;border-radius:50%;background:#fff8;box-shadow:0 1px 5px #39261999}
 .home-daily-dots button.is-active{background:#fff;width:20px;border-radius:8px}
-.home-purchase,.home-footer{position:relative;width:100%;max-width:560px;margin:0 auto;overflow:hidden;background:#faf6ee;container-type:inline-size}
+.home-purchase{position:relative;width:100%;max-width:560px;margin:0 auto;overflow:hidden;background:#faf6ee;container-type:inline-size}
 .home-purchase{aspect-ratio:741/1629}
-.home-footer{aspect-ratio:741/1152}
 .home-purchase-image{position:absolute;inset:0;overflow:hidden}
 .home-purchase-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .home-purchase-copy{position:absolute;inset:65% 0 0;display:flex;flex-direction:column;align-items:center;padding-top:6%;text-align:center}
-.home-purchase-copy h2{margin:0;font-size:10.5cqw;font-weight:600;line-height:1.18;letter-spacing:0}
+.home-purchase-copy h2{margin:0;font-size:10.5cqw;font-weight:500;line-height:1.18;letter-spacing:0}
 .home-purchase-link{width:38%;height:8.8cqw;min-height:42px;margin-top:15.5%;display:flex;align-items:center;justify-content:center;border:1px solid #87786a;border-radius:100px;font-size:3.2cqw}
-.home-footer-brand{position:absolute;left:3.5%;top:6.8%;right:3.5%}
-.home-footer-emblem{display:block;width:10%;height:auto}
-.home-footer-brand p{position:absolute;top:15cqw;left:0;margin:0;font-size:2.9cqw;line-height:1.3;letter-spacing:.13em;color:#6e5543}
-.home-footer-top{position:absolute;left:3.5%;right:3.5%;top:28%;height:5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #9d8b78;font-size:3.2cqw;font-weight:600;letter-spacing:.08em;color:#754319}
-.home-footer-top span{font-size:1.4em;font-weight:400}
-.home-footer-nav{position:absolute;top:43%;left:3.5%;right:3.5%;display:grid;grid-template-columns:1fr 1fr;column-gap:8%}
-.home-footer-column{display:flex;flex-direction:column;align-items:flex-start}
-.home-footer-column h2{margin:0 0 5cqw;font-size:3cqw;font-weight:600;line-height:1.4}
-.home-footer-column a{display:flex;align-items:center;gap:1.6cqw;margin:0 0 7cqw;padding:0;border:0;font-size:2.9cqw;line-height:1.5;color:#735c48;white-space:nowrap}
-.home-footer-column a:last-child{margin-bottom:0}
-.home-footer-column a span{font-size:1.35em;line-height:1}
-.home-footer-legal{position:absolute;top:77.5%;left:3.5%;right:3.5%;display:flex;justify-content:space-between;align-items:center;font-size:2.6cqw;color:#735c48}
-.home-footer-legal a{color:#754319;font-weight:600}
-.home-footer-wordmark{position:absolute;top:82%;left:2.5%;display:block;width:95%;height:15%;object-fit:contain}
-.home-purchase-link:focus-visible,.home-footer a:focus-visible{outline:2px solid #392619;outline-offset:3px}
+.home-purchase-link:focus-visible{outline:2px solid #392619;outline-offset:3px}

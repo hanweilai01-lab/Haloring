@@ -1,0 +1,17 @@
+.home-footer{position:relative;width:100%;max-width:560px;min-height:100svh;aspect-ratio:741/1152;margin:0 auto;overflow:hidden;background:#faf6ee;color:#392619;container-type:inline-size;scroll-snap-align:start;scroll-snap-stop:always}
+.home-footer a{text-decoration:none}
+.home-footer-brand{position:absolute;left:3.5%;top:6.8%;right:3.5%}
+.home-footer-emblem{display:block;width:10%;height:auto}
+.home-footer-brand p{position:absolute;top:15cqw;left:0;margin:0;font-size:2.9cqw;line-height:1.3;letter-spacing:.13em;color:#6e5543}
+.home-footer-top{position:absolute;left:3.5%;right:3.5%;top:28%;height:5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #9d8b78;font-size:3.2cqw;font-weight:600;letter-spacing:.08em;color:#754319}
+.home-footer-top span{font-size:1.4em;font-weight:400}
+.home-footer-nav{position:absolute;top:43%;left:3.5%;right:3.5%;display:grid;grid-template-columns:1fr 1fr;column-gap:8%}
+.home-footer-column{display:flex;flex-direction:column;align-items:flex-start}
+.home-footer-column h2{margin:0 0 5cqw;font-size:3cqw;font-weight:500;line-height:1.4}
+.home-footer-column a{display:flex;align-items:center;gap:1.6cqw;margin:0 0 7cqw;padding:0;border:0;font-size:2.9cqw;line-height:1.5;color:#735c48;white-space:nowrap}
+.home-footer-column a:last-child{margin-bottom:0}
+.home-footer-column a span{font-size:1.35em;line-height:1}
+.home-footer-legal{position:absolute;top:77.5%;left:3.5%;right:3.5%;display:flex;justify-content:space-between;align-items:center;font-size:2.6cqw;color:#735c48}
+.home-footer-legal a{color:#754319;font-weight:500}
+.home-footer-wordmark{position:absolute;top:82%;left:2.5%;display:block;width:95%;height:15%;object-fit:contain}
+.home-footer a:focus-visible{outline:2px solid #392619;outline-offset:3px}
