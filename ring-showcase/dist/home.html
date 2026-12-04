@@ -7,7 +7,7 @@
   <script>if(location.hash==='#page-top'){history.scrollRestoration='manual';window.scrollTo(0,0)}</script>
   <title>HALORING · 与你同频</title>
   <link rel="stylesheet" href="typography.css?v=site-fonts-1">
-  <link rel="stylesheet" href="home.css?v=full-screen-snap-7">
+  <link rel="stylesheet" href="home.css?v=panorama-carousel-6">
   <link rel="stylesheet" href="scroll-reveal.css?v=scroll-reveal-3">
   <link rel="stylesheet" href="footer.css?v=shared-footer-2">
   <script src="scroll-reveal.js?v=scroll-reveal-4" defer></script>
@@ -19,14 +19,7 @@
     <canvas class="sequence-frame" aria-hidden="true"></canvas>
     <div class="frame-shade" aria-hidden="true"></div>
     <div class="frame-dark-shade" aria-hidden="true"></div>
-    <header class="home-header">
-      <div class="brand-row">
-        <button class="menu" aria-label="打开导航" onclick="document.getElementById('navigation').showModal()"><span></span><span></span></button>
-        <a class="wordmark" href="home.html" aria-label="HALORING 首页"><img src="assets/haloring-wordmark.png" alt=""></a>
-        <a class="next" href="product.html" aria-label="探索戒指产品">↗</a>
-      </div>
-      <div class="meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
-    </header>
+    <div class="meta"><span>AI 女性戒指</span><span>IN TUNE WITH YOU</span></div>
     <div class="story-scene scene-one" data-scene="0">
       <h1>与你同频<br>自在做自己</h1>
       <a class="learn-more" href="product.html">了解更多</a>
@@ -45,6 +38,13 @@
     </div>
     </div>
   </main>
+  <header class="home-header">
+    <div class="brand-row">
+      <button class="menu" aria-label="打开导航" onclick="document.getElementById('navigation').showModal()"><span></span><span></span></button>
+      <a class="wordmark" href="home.html" aria-label="HALORING 首页"><img src="assets/haloring-wordmark.png" alt=""></a>
+      <a class="next" href="product.html" aria-label="探索戒指产品">↗</a>
+    </div>
+  </header>
   <section class="brand-intro" aria-labelledby="brand-intro-quote">
     <div class="brand-intro-copy">
       <video class="brand-video-media" data-src="assets/brand-video.mp4" poster="assets/brand-video-poster.webp" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -68,19 +68,8 @@
       <a href="app.html">查看详情 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="home-daily-image" id="home-daily-gallery" role="region" aria-roledescription="轮播" aria-label="HALORING 产品图片">
-      <div class="home-daily-track" tabindex="0" aria-label="左右拖动查看图片两侧，拖到边缘后继续滑动切换图片">
-        <div class="home-daily-slide"><img src="assets/home-carousel-1.jpg" alt="HALORING 戒指、充电盒与包装礼盒" loading="lazy"></div>
-        <div class="home-daily-slide"><img src="assets/home-carousel-2.png" alt="戒指与身体的贴近细节" loading="lazy"></div>
-        <div class="home-daily-slide"><img src="assets/home-carousel-3.png" alt="金色戒指与柔和倒影" loading="lazy"></div>
-        <div class="home-daily-slide"><img src="assets/home-carousel-4.jpg" alt="手持 HALORING 充电盒" loading="lazy"></div>
-      </div>
-      <button class="home-daily-prev" type="button" aria-label="上一张图片">‹</button>
-      <button class="home-daily-next" type="button" aria-label="下一张图片">›</button>
-      <div class="home-daily-dots" aria-label="选择图片">
-        <button type="button" class="is-active" aria-label="第 1 张图片" aria-current="true"></button>
-        <button type="button" aria-label="第 2 张图片"></button>
-        <button type="button" aria-label="第 3 张图片"></button>
-        <button type="button" aria-label="第 4 张图片"></button>
+      <div class="home-daily-track" tabindex="0" aria-label="左右滑动浏览全景图，分四步吸附">
+        <img class="home-daily-panorama" src="assets/home-carousel-panorama.jpg" alt="HALORING 礼盒、戒指与充电盒全景" loading="lazy">
       </div>
     </div>
   </section>
@@ -119,9 +108,9 @@
   </footer>
   <dialog id="navigation" aria-labelledby="navigation-title">
     <form method="dialog"><button class="close" aria-label="关闭导航">×</button></form>
-    <h2 id="navigation-title">HALORING</h2>
+    <h2 id="navigation-title"><img src="assets/haloring-wordmark.png" alt="HALORING"></h2>
     <nav><a href="home.html" aria-current="page">首页 <span>↗</span></a><a href="brand.html">品牌理念 <span>↗</span></a><a href="product.html">AI 女性戒指 <span>↗</span></a><a href="support.html">使用与服务 <span>↗</span></a></nav>
   </dialog>
-  <script src="home-scroll.js?v=home-swipe-2" defer></script>
+  <script src="home-scroll.js?v=panorama-carousel-9" defer></script>
 </body>
 </html>

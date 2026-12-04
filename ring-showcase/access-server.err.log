@@ -40,3 +40,24 @@ ConnectionAbortedError: [WinError 10053] ÄãµÄÖ÷»úÖĞµÄÈí¼şÖĞÖ¹ÁËÒ»¸öÒÑ½¨Á¢µÄÁ¬½Ó¡
     self._sock.sendall(b)
 ConnectionAbortedError: [WinError 10053] ÄãµÄÖ÷»úÖĞµÄÈí¼şÖĞÖ¹ÁËÒ»¸öÒÑ½¨Á¢µÄÁ¬½Ó¡£
 ----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 3174)
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\server.py", line 442, in handle
+    self.handle_one_request()
+  File "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "D:\½äÖ¸ÍøÒ³\ring-showcase\access_server.py", line 147, in do_GET
+    self.serve_file(path, head=False)
+  File "D:\½äÖ¸ÍøÒ³\ring-showcase\access_server.py", line 274, in serve_file
+    self.wfile.write(chunk)
+  File "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] ÄãµÄÖ÷»úÖĞµÄÈí¼şÖĞÖ¹ÁËÒ»¸öÒÑ½¨Á¢µÄÁ¬½Ó¡£
+----------------------------------------

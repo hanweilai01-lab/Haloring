@@ -192,92 +192,155 @@ if (sectionVideos.length && 'IntersectionObserver' in window) {
 const carousel = document.querySelector('.home-daily-image');
 if (carousel) {
   const track = carousel.querySelector('.home-daily-track');
-  const slides = [...track.querySelectorAll('.home-daily-slide')];
-  const dots = [...carousel.querySelectorAll('.home-daily-dots button')];
+  const panorama = track.querySelector('.home-daily-panorama');
+  const snapFractions = [0, 0.5, 0.75, 1];
+  const slideCount = snapFractions.length;
+  if (panorama) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = 0;
+  let autoplayTimer;
+  let scrollEndTimer;
+  let carouselVisible = false;
+  let paused = false;
+  let programmaticScroll = false;
+  let animationFrame;
 
-  slides.forEach((slide, index) => {
-    const image = slide.querySelector('img');
-    const positionImage = () => {
-      slide.scrollLeft = index === 0 ? 0 : Math.max(0, (slide.scrollWidth - slide.clientWidth) / 2);
-    };
-    if (image.complete) positionImage();
-    else image.addEventListener('load', positionImage, { once: true });
-
-    let dragStart;
-    let touchStart;
-    slide.addEventListener('touchstart', event => {
-      const touch = event.touches[0];
-      touchStart = { x: touch.clientX, y: touch.clientY };
-    }, { passive: true });
-    slide.addEventListener('touchend', event => {
-      if (!touchStart) return;
-      const touch = event.changedTouches[0];
-      const deltaX = touch.clientX - touchStart.x;
-      const deltaY = touch.clientY - touchStart.y;
-      const maxScroll = Math.max(0, slide.scrollWidth - slide.clientWidth);
-      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
-        if (deltaX < 0 && slide.scrollLeft >= maxScroll - 3) showSlide(index + 1);
-        else if (deltaX > 0 && slide.scrollLeft <= 3) showSlide(index - 1);
-      }
-      touchStart = undefined;
-    }, { passive: true });
-    slide.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
-      dragStart = { x: event.clientX, left: slide.scrollLeft, overflow: 0 };
-      slide.setPointerCapture(event.pointerId);
-      slide.classList.add('is-dragging');
-    });
-    slide.addEventListener('pointermove', event => {
-      if (!dragStart) return;
-      const target = dragStart.left - (event.clientX - dragStart.x);
-      const max = Math.max(0, slide.scrollWidth - slide.clientWidth);
-      const position = Math.max(0, Math.min(max, target));
-      slide.scrollLeft = position;
-      dragStart.overflow = target - position;
-    });
-    slide.addEventListener('pointerup', () => {
-      if (dragStart?.overflow > 55) showSlide(index + 1);
-      else if (dragStart?.overflow < -55) showSlide(index - 1);
-      dragStart = undefined;
-      slide.classList.remove('is-dragging');
-    });
-    const stopDrag = () => { dragStart = undefined; slide.classList.remove('is-dragging'); };
-    slide.addEventListener('pointercancel', stopDrag);
-    slide.addEventListener('lostpointercapture', stopDrag);
-  });
-
-  function showSlide(index) {
-    activeIndex = (index + dots.length) % dots.length;
-    track.scrollTo({ left: activeIndex * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    dots.forEach((dot, position) => {
-      dot.classList.toggle('is-active', position === activeIndex);
-      if (position === activeIndex) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
+  function nearestSlide(scrollLeft, maxScroll) {
+    return snapFractions.reduce((nearest, fraction, index) =>
+      Math.abs(maxScroll * fraction - scrollLeft) < Math.abs(maxScroll * snapFractions[nearest] - scrollLeft) ? index : nearest,
+    0);
   }
 
-  carousel.querySelector('.home-daily-prev').addEventListener('click', () => showSlide(activeIndex - 1));
-  carousel.querySelector('.home-daily-next').addEventListener('click', () => showSlide(activeIndex + 1));
-  dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+  function getBaseMaxScroll() {
+    return Math.max(0, panorama.offsetWidth - track.clientWidth);
+  }
+
+  function getLoopOffset() {
+    return panorama.offsetLeft + panorama.offsetWidth;
+  }
+
+  function updateAutoplay() {
+    window.clearInterval(autoplayTimer);
+    if (!carouselVisible || paused || document.hidden || reducedMotion.matches) return;
+    autoplayTimer = window.setTimeout(() => showSlide(activeIndex + 1), 1000);
+  }
+
+  function showSlide(index) {
+    const nextIndex = (index + slideCount) % slideCount;
+    const previousIndex = activeIndex;
+    activeIndex = nextIndex;
+    window.cancelAnimationFrame(animationFrame);
+    animationFrame = undefined;
+    programmaticScroll = true;
+    track.style.scrollSnapType = 'none';
+    const maxScroll = getBaseMaxScroll();
+    const forwardLoop = previousIndex === slideCount - 1 && nextIndex === 0;
+    const offset = forwardLoop ? getLoopOffset() : maxScroll * snapFractions[nextIndex];
+    const wraps = Math.abs(nextIndex - previousIndex) > 1;
+    if (reducedMotion.matches || (wraps && !forwardLoop)) {
+      track.scrollLeft = offset;
+      track.style.scrollSnapType = '';
+      finishScroll();
+    } else {
+      const start = track.scrollLeft;
+      const distance = offset - start;
+      const duration = Math.abs(distance) / 280 * 1000;
+      const startedAt = performance.now();
+      const moveLinearly = now => {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        track.scrollLeft = start + distance * progress;
+        if (progress < 1) animationFrame = window.requestAnimationFrame(moveLinearly);
+        else {
+          animationFrame = undefined;
+          track.style.scrollSnapType = '';
+          finishScroll();
+        }
+      };
+      animationFrame = window.requestAnimationFrame(moveLinearly);
+    }
+    window.clearTimeout(scrollEndTimer);
+    scrollEndTimer = window.setTimeout(finishScroll, 2200);
+    window.clearTimeout(autoplayTimer);
+    if (!carouselVisible || paused || document.hidden || reducedMotion.matches) return;
+    autoplayTimer = window.setTimeout(() => showSlide(activeIndex + 1), 5000);
+  }
+
+  function finishScroll() {
+    if (animationFrame) return;
+    programmaticScroll = false;
+    track.style.scrollSnapType = '';
+    if (track.scrollLeft >= getLoopOffset() - 1) {
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = 0;
+      activeIndex = 0;
+      window.requestAnimationFrame(() => { track.style.scrollSnapType = ''; });
+      return;
+    }
+    activeIndex = nearestSlide(track.scrollLeft, Math.max(1, getBaseMaxScroll()));
+  }
+
   track.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
+  function updateFromScroll() {
+    const maxScroll = Math.max(1, getBaseMaxScroll());
+    activeIndex = nearestSlide(track.scrollLeft, maxScroll);
+  }
   track.addEventListener('scroll', () => {
-    const index = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    if (index !== activeIndex) {
-      activeIndex = index;
-      dots.forEach((dot, position) => {
-        dot.classList.toggle('is-active', position === index);
-        if (position === index) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
-      });
+    if (programmaticScroll) {
+      window.clearTimeout(scrollEndTimer);
+      scrollEndTimer = window.setTimeout(finishScroll, 900);
+      return;
     }
+    updateFromScroll();
   }, { passive: true });
+  track.addEventListener('scrollend', finishScroll);
+  function placeSnapPoints() {
+    if (!track.querySelector('.home-daily-panorama-copy')) {
+      const copy = panorama.cloneNode();
+      copy.classList.add('home-daily-panorama-copy');
+      copy.alt = '';
+      copy.setAttribute('aria-hidden', 'true');
+      copy.removeAttribute('id');
+      track.append(copy);
+    }
+    track.querySelectorAll('.home-daily-snap-point').forEach(point => point.remove());
+    const maxScroll = getBaseMaxScroll();
+    Array.from({ length: slideCount }, (_, index) => {
+      const point = document.createElement('span');
+      point.className = 'home-daily-snap-point';
+      point.setAttribute('aria-hidden', 'true');
+      point.style.left = `${maxScroll * snapFractions[index]}px`;
+      track.append(point);
+    });
+    const loopPoint = document.createElement('span');
+    loopPoint.className = 'home-daily-snap-point home-daily-loop-point';
+    loopPoint.setAttribute('aria-hidden', 'true');
+    loopPoint.style.left = `${getLoopOffset()}px`;
+    track.append(loopPoint);
+  }
+  if (panorama.complete) placeSnapPoints();
+  else panorama.addEventListener('load', placeSnapPoints, { once: true });
+  if ('ResizeObserver' in window) new ResizeObserver(placeSnapPoints).observe(track);
+  carousel.addEventListener('focusin', () => { paused = true; updateAutoplay(); });
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) { paused = false; updateAutoplay(); }
+  });
+  document.addEventListener('visibilitychange', updateAutoplay);
+  reducedMotion.addEventListener?.('change', updateAutoplay);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      carouselVisible = entry.isIntersecting;
+      updateAutoplay();
+    }, { threshold: 0.25 }).observe(carousel);
+  } else {
+    carouselVisible = true;
+    updateAutoplay();
+  }
+  }
 }
 resizeCanvas();
 updateStory();

@@ -77,7 +77,7 @@ dialog p{font-size:14px;line-height:1.8}
 #close{position:absolute;right:8px;top:6px;font-size:25px}
 #continue{margin-top:15px}
 @media all{
-  main{width:100%;max-width:560px;min-height:780px;margin-inline:auto}
+  main{width:100%;max-width:560px;height:auto;min-height:0;margin-inline:auto}
   header{height:96px;padding:0 20px;display:flex;flex-direction:column;align-items:stretch;border-bottom:0}
   .steps,.brand,.page{display:none}
   .mobile-brandbar{height:74px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
@@ -94,7 +94,7 @@ dialog p{font-size:14px;line-height:1.8}
   .intro-eyebrow{margin:0 0 18px;color:#845126;font-size:10px;letter-spacing:2.5px}
   .mobile-intro h2{margin:0;font-size:clamp(37px,10vw,48px);font-weight:700;letter-spacing:1px;line-height:1.15}
   .intro-description{margin:17px 0 0;color:#5e5147;font-size:15px;line-height:1.55;letter-spacing:.2px}
-  #stage{min-height:230px}
+  #stage{flex:none;height:clamp(380px,52svh,520px);min-height:0}
   .controls{padding:0 15px max(24px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#f7f2e900 0%,#f7f2e9 24%)}
   .style-caption{display:block;margin:0 0 12px;color:#b9aa9b;font-family:"HaloSite",sans-serif;font-size:11px;letter-spacing:1.1px}
   h1{font-size:0;margin:0 0 25px;line-height:1}
@@ -128,7 +128,7 @@ dialog p{font-size:14px;line-height:1.8}
 .battery-section .story-eyebrow{font-size:12px;margin-bottom:18px}
 .battery-section{padding-bottom:0}
 .spec-ring{position:relative;width:100%;aspect-ratio:474/720;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,black 15%,black 80%,transparent)}
-.spec-ring img{position:absolute;top:-11.111%;left:0;width:100%;height:auto;max-width:none;display:block}
+.spec-ring img{position:absolute;top:-11.111%;left:-1px;width:calc(100% + 2px);height:auto;max-width:none;display:block}
 .specifications-section{padding-top:30px;padding-bottom:max(30px,env(safe-area-inset-bottom))}
 .specifications-section .story-eyebrow{font-size:12px;margin-bottom:18px}
 .specifications-section h2{margin-bottom:16px}

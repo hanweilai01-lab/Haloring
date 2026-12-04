@@ -270,14 +270,14 @@ try {
   // Rendering does not require storage access.
 }
 const surfaceDefaults = [
-  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: '#e9c98a', innerRotation: -86 },
-  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: null, innerRotation: -85 },
-  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: '#af7f6e', innerRotation: -65 },
-  { finish: 'smooth', strength: 82, normalStrength: 117, scale: 3, outerColor: null, innerColor: '#d9dce0', innerRotation: -91 },
+  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: '#e9c98a', innerRotation: -45 },
+  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: null, innerRotation: -45 },
+  { finish: 'custom', strength: 42, normalStrength: 220, scale: 3, outerColor: null, innerColor: '#af7f6e', innerRotation: -45 },
+  { finish: 'smooth', strength: 82, normalStrength: 117, scale: 3, outerColor: null, innerColor: '#d9dce0', innerRotation: -45 },
 ];
 let surfaceSettings = surfaceDefaults.map((setting) => ({ ...setting }));
 try {
-  const saved = JSON.parse(localStorage.getItem('ring-surface-v2') || '[]');
+  const saved = JSON.parse(localStorage.getItem('ring-surface-v4') || '[]');
   if (Array.isArray(saved)) surfaceSettings = surfaceSettings.map((setting, index) => ({
     finish: ['smooth', 'brushed', 'satin', 'custom'].includes(saved[index]?.finish) ? saved[index].finish : setting.finish,
     strength: THREE.MathUtils.clamp(Number(saved[index]?.strength ?? setting.strength), 0, 100),
@@ -285,7 +285,7 @@ try {
     scale: THREE.MathUtils.clamp(Number(saved[index]?.scale ?? setting.scale), 1, 8),
     outerColor: /^#[0-9a-f]{6}$/i.test(saved[index]?.outerColor) ? saved[index].outerColor : null,
     innerColor: /^#[0-9a-f]{6}$/i.test(saved[index]?.innerColor) ? saved[index].innerColor : null,
-    innerRotation: THREE.MathUtils.clamp(Number(saved[index]?.innerRotation ?? 0), -180, 180),
+    innerRotation: THREE.MathUtils.clamp(Number(saved[index]?.innerRotation ?? setting.innerRotation), -180, 180),
   }));
 } catch {
   // Keep the default finishes if storage is unavailable.
@@ -494,7 +494,7 @@ function applySurfaceTexture(index) {
 
 function saveSurfaceSettings() {
   try {
-    localStorage.setItem('ring-surface-v2', JSON.stringify(surfaceSettings));
+    localStorage.setItem('ring-surface-v4', JSON.stringify(surfaceSettings));
   } catch {}
 }
 
